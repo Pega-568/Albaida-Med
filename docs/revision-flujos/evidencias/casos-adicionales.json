@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-16T16:39:56.871Z",
+  "browser": "160.0.8195.19",
+  "cases": [
+    {
+      "id": "C01",
+      "description": "Solo la raíz HTTP es una vista Django; las pantallas usan fragmentos.",
+      "evidence": {
+        "root": 200,
+        "pathRoute": 404
+      }
+    },
+    {
+      "id": "C02",
+      "description": "Accesos sin vista o con vista personal redirige a familiar.",
+      "evidence": [
+        {
+          "input": "accesos",
+          "hash": "#accesos?vista=family"
+        },
+        {
+          "input": "accesos?vista=personal",
+          "hash": "#accesos?vista=family"
+        },
+        {
+          "input": "accesos?vista=invalida",
+          "hash": "#accesos?vista=family"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "description": "La ruta específica prevalece sobre una vista incompatible.",
+      "evidence": [
+        {
+          "input": "inicio?vista=family",
+          "mode": "Personal · Ana"
+        },
+        {
+          "input": "familia/ana?vista=professional",
+          "mode": "Familiar · Elena"
+        },
+        {
+          "input": "informe?vista=family",
+          "mode": "Profesional · Isabel"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "description": "El alias familiar abre Ana; los segmentos sobrantes no se rechazan.",
+      "evidence": [
+        {
+          "input": "familiar",
+          "screen": "familiar"
+        },
+        {
+          "input": "inicio/sobrante",
+          "screen": "inicio"
+        },
+        {
+          "input": "familia/ana/sobrante",
+          "screen": "familiar"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "description": "Cambiar de destinatario conserva borradores, pero Confirmar guarda solo el visible.",
+      "evidence": {
+        "elenaSleepApplied": false,
+        "isabelSleepApplied": true
+      }
+    },
+    {
+      "id": "C06",
+      "description": "La revocación filtra categorías; identidad e historia conceptual permanecen.",
+      "evidence": {
+        "filteredValues": true,
+        "identityVisible": true,
+        "conceptualHistoryPresent": true
+      }
+    },
+    {
+      "id": "C07",
+      "description": "El recorrido permite continuar sin completar el consentimiento y se pierde al recargar.",
+      "evidence": {
+        "consentRequiredToAdvance": false,
+        "tourAfterReload": false
+      }
+    },
+    {
+      "id": "C08",
+      "description": "El selector desde Accesos abre el inicio de la perspectiva elegida.",
+      "evidence": {
+        "selected": "family",
+        "destination": "#familia"
+      }
+    },
+    {
+      "id": "C09",
+      "description": "Sin JavaScript se muestra bienvenida y el aviso, sin activar otras pantallas.",
+      "evidence": {
+        "requested": "#inicio",
+        "visible": "bienvenida",
+        "noticeVisible": true
+      }
+    }
+  ],
+  "status": "passed"
+}

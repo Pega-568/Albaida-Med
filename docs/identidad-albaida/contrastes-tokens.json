@@ -1,0 +1,92 @@
+[
+  {
+    "theme": "light",
+    "purpose": "texto",
+    "foreground": "#24423F",
+    "background": "#FBF7EF",
+    "ratio": 10.2,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "light",
+    "purpose": "secundario",
+    "foreground": "#52645E",
+    "background": "#FBF7EF",
+    "ratio": 5.88,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "light",
+    "purpose": "acción",
+    "foreground": "#FBF7EF",
+    "background": "#205C58",
+    "ratio": 7.19,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "light",
+    "purpose": "borde control",
+    "foreground": "#748C7F",
+    "background": "#FFFDF8",
+    "ratio": 3.56,
+    "target": 3,
+    "passed": true
+  },
+  {
+    "theme": "light",
+    "purpose": "gráfico",
+    "foreground": "#205C58",
+    "background": "#FFFDF8",
+    "ratio": 7.56,
+    "target": 3,
+    "passed": true
+  },
+  {
+    "theme": "negative",
+    "purpose": "texto",
+    "foreground": "#FBF7EF",
+    "background": "#24423F",
+    "ratio": 10.2,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "negative",
+    "purpose": "secundario",
+    "foreground": "#D0DDD3",
+    "background": "#2D504B",
+    "ratio": 6.34,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "negative",
+    "purpose": "acción",
+    "foreground": "#24423F",
+    "background": "#B3D0C4",
+    "ratio": 6.61,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "theme": "negative",
+    "purpose": "gráfico",
+    "foreground": "#B3D0C4",
+    "background": "#2D504B",
+    "ratio": 5.4,
+    "target": 3,
+    "passed": true
+  },
+  {
+    "theme": "negative",
+    "purpose": "foco",
+    "foreground": "#EDBA80",
+    "background": "#24423F",
+    "ratio": 6.2,
+    "target": 3,
+    "passed": true
+  }
+]

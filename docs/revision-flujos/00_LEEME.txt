@@ -1,0 +1,69 @@
+HISTÓRICO: este informe corresponde a 0.2.0. Para 0.3.0 consultar ../v0.3.0/flujos.txt y ../../README.md.
+
+VITALLIVE — REVISIÓN INTEGRAL DEL FLUJO ACTUAL
+Fecha de revisión: 16 de diciembre de 2026
+Proyecto: D:\Proyectos_Pegasus\VitalLive
+Versión declarada del demostrador: 0.2.0
+
+QUÉ CONTIENE ESTA ENTREGA
+
+01_REPORTE_INTEGRAL.txt
+  Qué es la app, arquitectura, datos, actores, todos los procesos visibles,
+  reglas de estado, exportación y publicación implementada.
+
+02_MAPA_URL_Y_DIAGRAMAS.txt
+  Catálogo de URL, reglas reales del enrutador y diagramas ASCII de navegación,
+  consentimiento, datos, recorridos y construcción/publicación.
+  Es el documento principal para intercambiar el flujo con otras IAs.
+
+03_VALIDACION_Y_HALLAZGOS.txt
+  Pruebas ejecutadas en esta revisión, evidencias, límites y aspectos a mejorar.
+
+mapa-flujo.mmd
+  Diagrama general en Mermaid, como texto editable para visores compatibles.
+
+catalogo-rutas.json
+  Catálogo estructurado de las 21 variantes canónicas de URL comprobadas.
+
+evidencias/
+  Resultados nuevos de navegador, casos adicionales, capturas y resumen técnico.
+  Los resultados y capturas históricos del proyecto se conservaron.
+
+../vitallive-revision-flujos.zip
+  Paquete de intercambio con los TXT, Mermaid, catálogo JSON, resultados y scripts
+  de reproducción. Excluye las capturas PNG para mantenerlo ligero; estas quedan
+  disponibles en evidencias/capturas/ dentro del proyecto.
+
+LECTURA RÁPIDA
+
+VitalLive es un demostrador de acompañamiento preventivo con una sola historia
+ficticia vista por Ana, Elena e Isabel. Funciona en un único documento HTML.
+Los fragmentos de URL (#inicio, #familia/ana, etc.) cambian la pantalla visible.
+Los permisos, preferencias y selecciones duran en memoria hasta recargar.
+
+La revisión distingue lo implementado, las simulaciones y las limitaciones.
+Que un flujo pase las pruebas significa que funciona dentro de este alcance.
+No significa que exista una plataforma clínica, multiusuario o con datos reales.
+
+ACLARACIÓN SOBRE «DIAGRAMA URL»
+
+Se entrega el flujo con las URL reales de cada pantalla y sus transiciones,
+incluidos diálogos que no tienen URL propia. Las direcciones de localhost son
+ejemplos locales, accesibles mientras se ejecuten los servidores correspondientes.
+No se identificó una URL pública configurada o un despliegue remoto verificable.
+Este trabajo no publica el proyecto ni crea un enlace público nuevo.
+
+ALCANCE DE CAMBIOS
+
+Se añadieron documentación y evidencias de revisión dentro de esta carpeta.
+No se modificaron la lógica de la app, sus plantillas, su escenario, dist/ ni el ZIP.
+No fue necesario instalar dependencias: se usaron las disponibles en el proyecto.
+
+INSTRUCCIÓN SUGERIDA PARA OTRA IA
+
+«Lee los TXT de docs/revision-flujos en orden. Usa catalogo-rutas.json para las
+URL y los diagramas para las transiciones. Toma el código como fuente de verdad.
+El sistema actual es un demostrador estático con datos ficticios y estado efímero.
+No presupongas autenticación, persistencia, dispositivos conectados, mensajería
+real ni servicios médicos. Separa cualquier propuesta futura del comportamiento
+actual documentado. Consulta las evidencias para conocer qué se verificó.»

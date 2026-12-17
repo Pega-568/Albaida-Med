@@ -1,0 +1,67 @@
+ACTUALIZACIÓN: la apertura vigente es clara, con el logo normal y sin botón visible. El seguimiento comienza automáticamente y continúa día a día. Los detalles actuales están en ../actualizacion-automatica.txt; las notas de fondo marino que siguen documentan la integración anterior.
+
+ALBAIDA — IDENTIDAD CORPORATIVA Y MARKAB STUDIO
+
+El nombre vigente del producto es Albaida. El estudio desarrollador es Markab
+Studio. Se conserva la versión funcional 0.3.0: esta intervención no modifica
+el motor de simulación, los registros, los permisos ni las interacciones.
+
+ABRIR
+../../dist/index.html, manteniendo su carpeta static/.
+../../demostrador-estatico.zip, actualizado con todos los recursos locales.
+No se realiza publicación remota ni se requiere un servicio de imágenes/fuentes.
+
+USAR
+- Apertura Markab: 450 ms de aparición, 1250 ms de permanencia, 500 ms de salida.
+- Omitir con clic/toque en cualquier zona, Escape, Enter o Espacio.
+- La salida por omisión dura 120 ms y cancela las esperas anteriores.
+- Con movimiento reducido: sin transiciones y permanencia breve de 250 ms.
+- Se mantiene la ruta solicitada. Al terminar se enfoca el contenido principal.
+- No se repite al navegar, cambiar de perspectiva/tema ni reiniciar el escenario.
+- Perfil > Tu experiencia > Claro / Negativo. Cambio inmediato sin recarga.
+- El tema conserva la ruta, reproducción, registros, permisos e interacciones.
+- Reiniciar el escenario conserva el tema; Restablecer preferencias vuelve a Claro.
+- Nueva carga o pestaña: Claro inicial. Sin almacenamiento persistente adicional.
+
+RECURSOS
+Los ocho originales de Logos/ se conservaron intactos. Se inspeccionaron visualmente
+y se copiaron a static/images/branding/ con nombres adecuados para rutas web.
+Los logotipos completos suministrados dicen «Albaida Med»: se usan sin eliminar
+la palabra Med, recortar el nombre, redibujar o recolorear. La interfaz identifica
+al producto como Albaida, conforme a las instrucciones.
+
+El fondo más frecuente del borde del logo negativo completo de Markab es
+RGB(6,36,68), HEX #062444. Ese valor, medido del archivo y no estimado, se aplica
+a la apertura. La imagen presenta pequeñas variaciones de compresión; el informe
+registra también medias y rangos. No se declara un color corporativo nuevo.
+
+Los fondos incorporados de Albaida se integran sobre áreas de marca con tonos
+muestreados. El resto del tema negativo mantiene #24423F como fondo principal.
+Las imágenes usan contain y sus proporciones originales. No se utilizan filtros
+de inversión ni se modifican sus degradados.
+
+Los favicon PNG de 64x64 proceden del símbolo correspondiente, con recorte exclusivo
+de espacio exterior y reducción proporcional. No son una identidad nueva.
+
+ARCHIVOS DE REFERENCIA
+../identidad.md                 Paleta, tokens, fondos auxiliares, uso y tiempos.
+inspeccion-recursos.json        Dimensiones, píxeles del borde y colores medidos.
+originales-sha256.json          Hashes de los ocho originales antes de modificar la app.
+mapa-recursos.json             Relación de nombres originales y copias estáticas.
+base-funcional-0.3.0.zip        Fuentes de referencia anteriores a esta integración.
+branding-results.json          Pruebas de introducción, temas, diseño y accesibilidad.
+capturas/                     Evidencia en ambos temas y apertura Markab.
+
+Las pruebas funcionales anteriores conservan sus scripts y cobertura; sus helpers
+reconocen la apertura nueva y verifican el foco al entrar al contenido.
+Los informes de docs/revision-flujos/ y el corte funcional anterior de docs/v0.3.0/
+se conservan como históricos de VitalLive. La documentación vigente de la raíz
+identifica ahora a Albaida y Markab Studio.
+
+FLUJO DE IDENTIDAD
+Carga del documento -> apertura Markab -> salida automática / omisión / falta
+de imagen -> ruta hash de Albaida que se había solicitado.
+Preferencias -> Claro/Negativo -> tokens, imágenes y favicon -> misma vista y
+mismo estado funcional. No se introduce una ruta adicional ni otro reloj.
+
+Resultados finales: RESULTADOS.txt y resumen-validacion.json.

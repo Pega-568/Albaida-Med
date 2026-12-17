@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-16T16:45:38.406613+00:00",
+  "python": "3.12.10",
+  "django": "5.2.20",
+  "browser": "160.0.8195.19",
+  "djangoCheck": "passed, no issues",
+  "djangoTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "browserTests": {
+    "scope": "complete",
+    "startedAt": "2026-12-16T16:38:09.817Z",
+    "layouts": 252,
+    "axeAudits": 52,
+    "axeViolations": 0,
+    "interactionGroups": 8,
+    "jsConsoleErrors": [],
+    "resourceFailures": [],
+    "storage": {
+      "local": 0,
+      "session": 0,
+      "databases": 0
+    }
+  },
+  "additionalCases": {
+    "count": 9,
+    "status": "passed"
+  },
+  "integrity": {
+    "htmlRenderMatchesDistText": true,
+    "assetsMatch": true,
+    "zipMatchesDist": true
+  },
+  "screenshots": 19
+}

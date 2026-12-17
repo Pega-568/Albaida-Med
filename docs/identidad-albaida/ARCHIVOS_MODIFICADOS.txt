@@ -1,0 +1,40 @@
+ALBAIDA — ALCANCE DE LA INTEGRACIÓN
+
+CONFIGURACIÓN
++ demo/data/scenarios.json: solo brand; nombre, desarrollador, mensaje,
+  recursos y duraciones. La versión funcional permanece en 0.3.0.
+
+INTERFAZ
++ templates/base.html: metadatos, favicon por tema, apertura, símbolos y créditos.
++ templates/welcome.html: logo completo original en lugar del paisaje de bienvenida.
++ templates/personal/profile.html: radio Claro/Negativo en las preferencias existentes.
++ templates/components/brand-logo.html y brand-symbol.html: imágenes normales/negativas.
++ templates/components/landscape.html: composición conservada y colores mediante tokens.
++ static/css/styles.css: disposición original; colores de componentes retokenizados.
++ static/css/branding.css: paleta oficial, semántica de ambos temas, imágenes y apertura.
++ static/js/branding.js: controlador aislado de tema/apertura, sin importar el motor.
++ static/js/app.js: solo el contenido del diálogo informativo integra logos y estudio;
+  ninguna función de permisos, simulación, revisión o acompañamiento se modificó.
+
+RECURSOS
++ static/images/branding/: ocho copias con los mismos bytes que los originales.
++ static/icons/albaida-normal.png y albaida-negative.png: favicon fiel de cada símbolo.
+- static/icons/favicon.svg y su copia exportada: icono provisional retirado.
+Logos/ permanece intacta; preservacion-funcional.json registra la comprobación.
+
+PRUEBAS
++ tests/branding.cjs: tiempos, omisión clic/toque/teclas, imagen fallida, conservación
+  de estado, variantes por perspectiva y matrices responsive/axe de ambos temas.
++ tests/connected.cjs: el helper reconoce/omite la nueva apertura sin correr contra
+  su cierre automático; se conservan los 23 pasos de comportamiento funcional.
++ tests/browser.cjs: preparación del foco tras la apertura antes del primer Tab.
++ package.json: test:branding y su incorporación a npm test. Sin nuevas dependencias.
+Las seis pruebas Django y las doce del motor se conservaron y se ejecutaron.
+
+DOCUMENTACIÓN Y ENTREGA
++ README, arquitectura, navegación, exposición, publicación, identidad y pruebas.
++ docs/identidad-albaida/: inspección, mapa, hashes, capturas y resultados actuales.
++ dist/: exportación reconstruida con todos los recursos locales.
++ demostrador-estatico.zip: reconstruido y comparado byte a byte con dist/.
+Las referencias históricas de VitalLive no se borraron. No se renombran paquetes,
+identificadores técnicos ni rutas. No se publicaron recursos remotamente.

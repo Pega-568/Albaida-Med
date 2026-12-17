@@ -1,0 +1,99 @@
+flowchart TD
+  W["Bienvenida · #bienvenida"]
+  I["Ana · #inicio"]
+  H["Mi salud · #salud"]
+  R["Registros · #registros"]
+  RD["Diálogo: detalle de registro"]
+  T["Tendencias · #tendencias"]
+  Q["Comprender · #comprender"]
+  B["Bienestar · #bienestar"]
+  C["Controles · #controles"]
+  CP["Diálogo: preparar encuentro"]
+  CI["Círculo personal · #circulo"]
+  PE["Diálogo: permisos por destinatario"]
+  CO{"¿Consentimiento marcado?"}
+  ER["Error; continuar en editor"]
+  SAVE["Guardar solo destinatario visible en memoria"]
+  F["Elena · #familia"]
+  FD["Detalle de Ana · #familia/ana"]
+  MSG["Diálogo: tres mensajes ficticios"]
+  TOAST["Aviso: no se envió"]
+  FA["Accesos · #accesos?vista=family"]
+  P["Isabel · #profesional"]
+  REPORT["Informe HTML · #informe"]
+  PA["Accesos · #accesos?vista=professional"]
+  PROFILE["#perfil · vista opcional family/professional"]
+  PREF["#preferencias · conserva vista"]
+  HELP["Diálogo: ayuda"]
+  RESET["Diálogo: confirmar reinicio"]
+  SWITCH["Selector global desde cualquier pantalla"]
+  GUIDED["Guía manual: inicio → tendencias → comprender → circulo → familia → profesional"]
+  EXPO["Exposición manual: inicio → circulo → profesional"]
+
+  W --> I
+  W --> F
+  W --> P
+  W --> GUIDED
+  W --> EXPO
+  GUIDED -. "primer paso" .-> I
+  EXPO -. "primera escena" .-> I
+  I --> R
+  I --> RD
+  I --> T
+  I --> Q
+  I --> B
+  I --> C
+  I --> CI
+  H --> R
+  H --> T
+  H --> Q
+  H --> B
+  H --> C
+  H --> CI
+  R --> RD
+  RD -->|"fija indicador"| T
+  Q --> CI
+  Q --> C
+  C --> CP
+  CP --> R
+  CI --> F
+  CI --> PE
+  PROFILE -->|"solo Ana"| PE
+  PE -->|"Confirmar"| CO
+  CO -->|"No"| ER
+  ER --> PE
+  CO -->|"Sí"| SAVE
+  PE -->|"Revocar: vaciar borrador y volver a confirmar"| PE
+  SAVE -. "filtra al entrar" .-> F
+  SAVE -. "filtra al entrar" .-> FD
+  SAVE -. "filtra al entrar" .-> FA
+  SAVE -. "filtra al entrar" .-> P
+  SAVE -. "filtra al entrar" .-> REPORT
+  SAVE -. "filtra al entrar" .-> PA
+  F --> FD
+  FD --> F
+  FD --> FA
+  FD --> MSG
+  MSG --> TOAST
+  P --> REPORT
+  REPORT --> P
+  PROFILE --> PREF
+  PROFILE --> HELP
+  PROFILE --> RESET
+  PROFILE --> W
+  PREF --> PROFILE
+  HELP --> GUIDED
+  HELP --> EXPO
+  HELP --> PREF
+  RESET -->|"Confirmar: restaurar escenario"| W
+  SWITCH -->|"fuera de Perfil/preferencias: Ana"| I
+  SWITCH -->|"fuera de Perfil/preferencias: Elena"| F
+  SWITCH -->|"fuera de Perfil/preferencias: Isabel"| P
+  SWITCH -->|"desde Perfil: conserva sección"| PROFILE
+  SWITCH -->|"desde preferencias: conserva sección"| PREF
+  I -. "menú personal" .-> H
+  I -. "menú personal" .-> PROFILE
+  F -. "menú familiar" .-> FA
+  F -. "menú familiar" .-> PROFILE
+  P -. "menú profesional" .-> PA
+  P -. "menú profesional" .-> PROFILE

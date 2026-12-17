@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-16T22:20:22.745337+00:00",
+  "status": "passed",
+  "autoplay": true,
+  "repeatDaily": true,
+  "introVisibleSkipButton": false,
+  "introBackground": "#FEFEFE",
+  "introLogo": "markab-logo-normal.webp",
+  "djangoTests": 6,
+  "modelTests": 13,
+  "connectedSteps": 23,
+  "layouts": 564,
+  "axeAudits": 135,
+  "axeViolations": 0,
+  "unexpectedErrors": 0,
+  "directBrowserCheck": {
+    "status": "passed",
+    "automaticStart": true,
+    "after26Events": "Actualización automática · Día 3 · Evento 2 de 12",
+    "uniqueRecords": 90,
+    "noVisibleIntroButton": true,
+    "lightIntroBackground": true,
+    "errors": []
+  },
+  "originalLogosUnchanged": true,
+  "zipMatchesDist": true,
+  "zipEntries": 17
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF7EF">
+  <meta name="author" content="{{ brand.developer }}">
+  <meta name="description" content="{{ brand.name }}. Un espacio personal para comprender tu bienestar y acompañar a quienes amas. Demostración con datos ficticios.">
+  <title>{{ brand.name }} · {{ brand.tagline }}</title>
+  <link id="app-favicon" rel="icon" type="image/png" href="{{ asset_prefix }}icons/albaida-normal.png" data-light="{{ asset_prefix }}icons/albaida-normal.png" data-negative="{{ asset_prefix }}icons/albaida-negative.png">
+  <link rel="stylesheet" href="{{ asset_prefix }}css/styles.css">
+  <link rel="stylesheet" href="{{ asset_prefix }}css/branding.css">
+  <script src="{{ asset_prefix }}js/branding.js" defer></script>
+  <script src="{{ asset_prefix }}js/simulation.js" defer></script>
+  <script src="{{ asset_prefix }}js/app.js" defer></script>
+</head>
+<body data-asset-prefix="{{ asset_prefix }}">
+  <div id="studio-intro" class="studio-intro" role="button" aria-label="Markab Studio. Continuar a Albaida" aria-describedby="intro-instructions" tabindex="0">
+    <img src="{{ asset_prefix }}images/branding/markab-logo-normal.webp" alt="{{ brand.developer }}" fetchpriority="high">
+    <span id="intro-instructions" class="intro-instructions">Pulsa en cualquier zona o usa Enter, Espacio o Escape para continuar.</span>
+  </div>
+  <noscript><style>#studio-intro{display:none!important}</style></noscript>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  {% include 'components/icons.html' %}
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#bienvenida" aria-label="{{ brand.name }}, bienvenida">{% include 'components/brand-symbol.html' %}<span>{{ brand.name }}</span></a>
+    <p class="sidebar-caption">UN ESPACIO PARA CUIDARTE</p>
+    <nav class="main-nav">
+      <a href="#inicio" data-nav="home"><svg class="icon"><use href="#i-home"/></svg><span>Inicio</span><span class="nav-indicator"></span></a>
+      <a href="#salud" data-nav="health"><svg class="icon"><use href="#i-heart"/></svg><span>Mi salud</span><span class="nav-indicator"></span></a>
+      <a href="#circulo" data-nav="circle"><svg class="icon"><use href="#i-users"/></svg><span>Mi familia</span><span class="nav-indicator"></span></a>
+      <a href="#perfil" data-nav="profile"><svg class="icon"><use href="#i-user"/></svg><span>Perfil</span><span class="nav-indicator"></span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note"><svg class="icon"><use href="#i-leaf"/></svg><p>El cuidado empieza<br>con pequeños pasos.</p><span>Y cada uno cuenta.</span></div>
+      <a href="#preferencias" class="settings-link"><svg class="icon"><use href="#i-settings"/></svg>Tu experiencia</a>
+      <span class="version">{{ brand.name|upper }} · DEMO {{ brand.version }}</span>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="mobile-brand brand" href="#bienvenida" aria-label="{{ brand.name }}, bienvenida">{% include 'components/brand-symbol.html' %}<span>{{ brand.name }}</span></a>
+      <span id="breadcrumb" class="breadcrumb">Tu espacio personal <span>/</span> Inicio</span>
+      <div class="topbar-actions"><span class="demo-badge"><span></span>Experiencia demo</span><button class="perspective-button" data-action="perspectives"><svg class="icon"><use href="#i-switch"/></svg><span id="perspective-label">Mi salud</span><svg class="icon small"><use href="#i-down"/></svg></button><a class="avatar avatar-small" href="#perfil" aria-label="Ver perfil demostrativo">AM</a></div>
+    </header>
+    <p class="demo-notice">Demostración · Datos ficticios · Sin conexión clínica</p>
+    <section class="simulation-bar" aria-label="Simulación del día de Ana">
+      <div><strong>Seguimiento simulado</strong><span id="simulation-time"></span><small id="simulation-state"></small></div>
+      <div class="simulation-controls"><button class="button secondary" data-action="simulation-play" hidden>Reanudar simulación</button><button class="button secondary" data-action="simulation-pause">Pausar simulación</button><button class="button secondary" data-action="simulation-next">Siguiente evento <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <p>Datos ficticios · Actualización automática cada 4 segundos. El guion continúa día a día, sin sensores reales.</p>
+    </section>
+    <main id="main" tabindex="-1">
+      <div id="tour-panel" class="tour-panel" role="region" aria-label="Recorrido de demostración" hidden></div>
+      {% include 'welcome.html' %}
+      {% include 'personal/home.html' %}
+      {% include 'personal/health.html' %}
+      {% include 'personal/circle.html' %}
+      {% include 'family/index.html' %}
+      {% include 'professional/index.html' %}
+      {% include 'personal/profile.html' %}
+      {% include 'shared.html' %}
+      <noscript><div class="notice">Activa JavaScript para recorrer las perspectivas y sus interacciones. Esta demostración no solicita datos personales.</div></noscript>
+    </main>
+    <footer class="page-footer"><span>{{ brand.message }}<span class="developer-credit">Desarrollado por {{ brand.developer }}</span></span><button class="text-button" data-action="about"><svg class="icon small"><use href="#i-info"/></svg>Una ventana a lo que podemos ser</button></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><span class="eyebrow" id="modal-eyebrow">{{ brand.name|upper }}</span><button class="icon-button" data-action="close-modal" aria-label="Cerrar ventana"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  {{ scenario|json_script:'demo-data' }}
+</body>
+</html>

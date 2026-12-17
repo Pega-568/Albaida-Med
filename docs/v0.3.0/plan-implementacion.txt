@@ -1,0 +1,44 @@
+VitalLive 0.3.0 — plan previo a la implementación, 16/12/2026
+
+Base: fuentes 0.2.0 comprobadas contra los hashes de la revisión integral anterior.
+Se revisaron README, arquitectura, navegación, informes y diagramas, plantillas,
+escenario, enrutador, estado, exportador y pruebas existentes.
+Se conservan estructura Django, 16 pantallas, 21 variantes de URL, cuatro destinos
+por perspectiva, tokens visuales, iconos, diálogo, preferencias y recorridos.
+
+Orden de trabajo:
+1. Ejecutar check, las cinco pruebas Django y la suite de navegador actual.
+2. Convertir scenarios.json en configuración de personas, relaciones, métricas,
+   registros iniciales fechados y eventos futuros explícitos; marca 0.3.0.
+3. Añadir simulation.js: estado común, consultas de permisos/revisión y un solo
+   controlador temporal pausado de inicio, con scheduler sustituible en pruebas.
+4. Alimentar inicio/registros/tendencias personales desde ese estado.
+5. Aplicar permisos a todas las vistas, historial, tablas, gráficos e informe;
+   confirmar por persona y evitar pérdida silenciosa al cambiar destinatario.
+6. Extender detalle familiar con historia autorizada y mensajes confirmados.
+7. Añadir selección de Ana y revisión de IDs autorizados en profesional.
+8. Mostrar mensajes/revisiones y estado de seguimiento en Inicio personal.
+9. Adaptar recorridos, accesibilidad, foco y reinicio con cancelación del reloj.
+10. Probar motor, secuencia integral y suite responsive/axe; documentar, exportar,
+    reconstruir ZIP y comparar todos sus archivos con la entrega revisada.
+
+Archivos previstos:
+demo/data/scenarios.json; demo/views.py; demo/tests.py;
+static/js/simulation.js (nuevo); static/js/app.js; static/css/styles.css;
+templates/base.html; personal/home.html, health.html, circle.html;
+family/index.html; professional/index.html; shared.html si lo requiere el contexto;
+tests/simulation.cjs y tests/connected.cjs (nuevos); tests/browser.cjs;
+package.json/package-lock.json; README y documentación de arquitectura, navegación,
+exposición, pruebas y publicación; docs/v0.3.0/*; dist/ y demostrador-estatico.zip.
+
+Decisiones:
+- Un único estado por pestaña. Nada se persiste y no hay tráfico de datos a APIs.
+- Fechas del escenario en zona horaria explícita; reloj de eventos, sin azar.
+- Descanso una vez al terminar la noche; pulso varias veces; presión en momentos
+  concretos; pasos acumulados por día. Sin umbrales ni clasificaciones clínicas.
+- Revisión como cobertura de IDs. Pendientes = registros actualmente autorizados
+  que no cubre ninguna revisión. Revocar recalcula sin revelar valores antiguos.
+- Mensajes y revisión generan interacciones ordenadas por tiempo y secuencia.
+- Nuevos eventos no fuerzan navegación, no mueven foco y no anuncian cada medición.
+- Se conservan como históricos los informes TXT de 0.2.0, identificándolos como tal.
+- Sin publicación remota; exportación y ZIP locales comprobados al finalizar.

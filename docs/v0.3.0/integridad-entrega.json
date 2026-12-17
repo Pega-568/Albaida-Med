@@ -1,0 +1,93 @@
+{
+  "version": "0.3.0",
+  "htmlMatchesSources": true,
+  "static": [
+    {
+      "source": "static/css/styles.css",
+      "sameBytes": true
+    },
+    {
+      "source": "static/icons/favicon.svg",
+      "sameBytes": true
+    },
+    {
+      "source": "static/js/app.js",
+      "sameBytes": true
+    },
+    {
+      "source": "static/js/simulation.js",
+      "sameBytes": true
+    }
+  ],
+  "zip": [
+    {
+      "file": ".nojekyll",
+      "sameBytes": true
+    },
+    {
+      "file": "index.html",
+      "sameBytes": true
+    },
+    {
+      "file": "static/css/styles.css",
+      "sameBytes": true
+    },
+    {
+      "file": "static/icons/favicon.svg",
+      "sameBytes": true
+    },
+    {
+      "file": "static/js/app.js",
+      "sameBytes": true
+    },
+    {
+      "file": "static/js/simulation.js",
+      "sameBytes": true
+    }
+  ],
+  "zipExactInventory": true,
+  "sha256": {
+    "demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/data/scenarios.json": "aab2a9c16212663b23ec63a43d8c1e435a6a6b9e1587754d529bced84539432d",
+    "demo/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/management/commands/export_static.py": "cd892171aecf5a41051c0989519c01617c49a4d9859d75b647920eb75eb427bf",
+    "demo/tests.py": "9ac91a8797798f945d5f6c4a9e51410c7a23dd9af8213ca0b175c5a0e4e110df",
+    "demo/urls.py": "9cdf00fe69630ee62c84646d16e038b83d435411f4c72c0b3f83107c14123743",
+    "demo/views.py": "f5b9ba02ae9ea25ab6afd0f7de9b2699e907d3a570b07485c859b76223836647",
+    "vitallive/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vitallive/settings.py": "586c0af69f1d9cf9f4dc03e26fb8d284aa9af78135a2acd16fbf9fc991319ad3",
+    "vitallive/urls.py": "dd10ed92daa939490bd094dc8b99d316752476017d67365b9508f2a2b6a74976",
+    "vitallive/wsgi.py": "b403d2d047b283449934270719bf3490a892cbe6ec937bad80b8f953f3382e5e",
+    "static/css/styles.css": "48ae3c018a323305c01c2c50a5ad77fa410840ba6bbc3b416000d77a037f3f77",
+    "static/icons/favicon.svg": "e0b5988a0ebb47c4e4da4cca130a69aeddcdfff0b4c1d585c851a9185a2ef317",
+    "static/js/app.js": "a2329e7a8574f1377b725350047301e56d7c6632d5c93d14fa7cb381594b07cd",
+    "static/js/simulation.js": "400fc2edae41621402cb625a5c2fcb3292e51c7090f369138ca63dec25392aea",
+    "templates/base.html": "f3945ba8f43d2640636bd93e314f6ad3f7427da93913ef18f55701cf62cefd12",
+    "templates/components/icons.html": "60a3139271fadac5d53aeef083cc3a9f794a3ddac9d3a434a7eda73cf0c9871b",
+    "templates/components/landscape.html": "881ae47eee19f857322c867752873eeec6750972936e4a832bd9b881f20a438f",
+    "templates/family/index.html": "834580548d9094b36e4873b5d20fe51cfed8eb528b556770f8ebd01e15a9717e",
+    "templates/personal/circle.html": "6242e6e9b9b97c3973dc29e152e0377d2ab9c5a7be9deafc001ae5d8502311bf",
+    "templates/personal/health.html": "0adb5880576fd2296575076703206ea2f6b6b2dafe9d18dd964c0669574f8d8e",
+    "templates/personal/home.html": "6a8b518d6b0d8b6001b8d2c97d39da209cb81500eb73d88f511505764994c06f",
+    "templates/personal/profile.html": "9874fe7b16a9415adeefe6bf822f936cc46066ffe6abe546f7e1c5b2d3aad75d",
+    "templates/professional/index.html": "20822a7ce6eda6c8a06462573310bf19d0c91a445ddd7794e2b0cd68c3f8c54c",
+    "templates/shared.html": "daf1a7bc656b2f34a46f6d8f4e3546ab10b1b75ab651ceb92413791df40a3f33",
+    "templates/welcome.html": "2cce9a9198c9cb5196cc0d8733638204197225f2baf806872cb93aba866f8b03",
+    "tests/browser.cjs": "b35c1c2cd7e9697afa6bd0fc27534b60836ffc776086e807897586b5d8d220c8",
+    "tests/connected.cjs": "41d631c7b4b2e915c24939f49859d1fdb96604268a3938e8bda01c7f099e78cd",
+    "tests/simulation.cjs": "7be8a95acb52cf9fd5fbfbec9d53ddafe15c475b2ba0da810dcf7af110f3b7f5",
+    ".github/workflows/pages.yml": "5f99ab6f4690fbbac80abeb806af91b5ceb34a19a380c64125ca4692660b6d88",
+    "dist/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dist/index.html": "231110c3778b252b1c7e54c08295dc77bbe99ed7483aedbf0b1a88f16d671d9a",
+    "dist/static/css/styles.css": "48ae3c018a323305c01c2c50a5ad77fa410840ba6bbc3b416000d77a037f3f77",
+    "dist/static/icons/favicon.svg": "e0b5988a0ebb47c4e4da4cca130a69aeddcdfff0b4c1d585c851a9185a2ef317",
+    "dist/static/js/app.js": "a2329e7a8574f1377b725350047301e56d7c6632d5c93d14fa7cb381594b07cd",
+    "dist/static/js/simulation.js": "400fc2edae41621402cb625a5c2fcb3292e51c7090f369138ca63dec25392aea",
+    "package.json": "2ab4d9d29348a756f5485bcb5353df56f7771cc1e2e6dde364468061e8b330d3",
+    "package-lock.json": "dfea5ee3ce1c9ebb9af8c75bae1af02f006ca5bff09ffe0f443effabf5ab5c88",
+    "requirements.txt": "6671456f056af9566fadb75a5ddee61b8fcec52e60c2c977cb4d5204246a8cae",
+    "demostrador-estatico.zip": "31e92d4388bda58a2fa018b93c27794e2255303d273a1bde97279ea453c276c8"
+  },
+  "verifiedAt": "2026-12-16T20:32:45.352338+00:00"
+}

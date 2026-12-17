@@ -1,0 +1,2395 @@
+{
+  "date": "2026-12-16T22:11:30.370Z",
+  "brand": "Albaida",
+  "browser": "160.0.8195.19",
+  "checks": [
+    "Apertura automática 450+1250+500 ms, fondo claro, ruta directa, foco y cierre único",
+    "Omitir mediante click, sin activar controles posteriores ni temporizadores duplicados",
+    "Omitir mediante touch, sin activar controles posteriores ni temporizadores duplicados",
+    "Omitir mediante Escape, sin activar controles posteriores ni temporizadores duplicados",
+    "Omitir mediante Enter, sin activar controles posteriores ni temporizadores duplicados",
+    "Omitir mediante Space, sin activar controles posteriores ni temporizadores duplicados",
+    "Fallo de carga del logo permite continuar usando la aplicación",
+    "Tema desde tres perspectivas conserva permisos, registros, mensajes, revisión, ruta y reproducción; reinicio no repite introducción; preferencias y pestañas sin persistencia",
+    "Ambos temas: 21 URL, cuatro anchos, gráficos/tablas/diálogos, preferencias y texto 200%",
+    "Archivo local: recursos, tema y simulación sin conexión y con ruta directa"
+  ],
+  "layouts": [
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "salud",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "comprender",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienestar",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "controles",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "circulo",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "salud",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "comprender",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienestar",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "controles",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "circulo",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "salud",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "comprender",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienestar",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "controles",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "circulo",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "salud",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "comprender",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienestar",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "controles",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "circulo",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "perfil?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "accesos?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "registros",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "informe",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "salud",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "comprender",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienestar",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "controles",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "circulo",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=family",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=professional",
+      "width": 320,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "salud",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "comprender",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienestar",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "controles",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "circulo",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=family",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=professional",
+      "width": 390,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "salud",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "comprender",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienestar",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "controles",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "circulo",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=family",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=professional",
+      "width": 768,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "salud",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "comprender",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienestar",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "controles",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "circulo",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "perfil?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=family",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "accesos?vista=professional",
+      "width": 1440,
+      "mode": "normal",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "preferencias",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 320,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 390,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 768,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "bienvenida",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "inicio",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "registros",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "tendencias",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "familia/ana",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "profesional",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "informe",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    },
+    {
+      "theme": "negative",
+      "route": "preferencias",
+      "width": 1440,
+      "mode": "texto 200%",
+      "overflow": false
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "light bienvenida 390",
+      "violations": []
+    },
+    {
+      "label": "light inicio 390",
+      "violations": []
+    },
+    {
+      "label": "light salud 390",
+      "violations": []
+    },
+    {
+      "label": "light registros 390",
+      "violations": []
+    },
+    {
+      "label": "light tendencias 390",
+      "violations": []
+    },
+    {
+      "label": "light comprender 390",
+      "violations": []
+    },
+    {
+      "label": "light bienestar 390",
+      "violations": []
+    },
+    {
+      "label": "light controles 390",
+      "violations": []
+    },
+    {
+      "label": "light circulo 390",
+      "violations": []
+    },
+    {
+      "label": "light familia/ana 390",
+      "violations": []
+    },
+    {
+      "label": "light profesional 390",
+      "violations": []
+    },
+    {
+      "label": "light informe 390",
+      "violations": []
+    },
+    {
+      "label": "light perfil 390",
+      "violations": []
+    },
+    {
+      "label": "light preferencias 390",
+      "violations": []
+    },
+    {
+      "label": "light accesos?vista=family 390",
+      "violations": []
+    },
+    {
+      "label": "light accesos?vista=professional 390",
+      "violations": []
+    },
+    {
+      "label": "light bienvenida 1440",
+      "violations": []
+    },
+    {
+      "label": "light inicio 1440",
+      "violations": []
+    },
+    {
+      "label": "light salud 1440",
+      "violations": []
+    },
+    {
+      "label": "light registros 1440",
+      "violations": []
+    },
+    {
+      "label": "light tendencias 1440",
+      "violations": []
+    },
+    {
+      "label": "light comprender 1440",
+      "violations": []
+    },
+    {
+      "label": "light bienestar 1440",
+      "violations": []
+    },
+    {
+      "label": "light controles 1440",
+      "violations": []
+    },
+    {
+      "label": "light circulo 1440",
+      "violations": []
+    },
+    {
+      "label": "light familia/ana 1440",
+      "violations": []
+    },
+    {
+      "label": "light profesional 1440",
+      "violations": []
+    },
+    {
+      "label": "light informe 1440",
+      "violations": []
+    },
+    {
+      "label": "light perfil 1440",
+      "violations": []
+    },
+    {
+      "label": "light preferencias 1440",
+      "violations": []
+    },
+    {
+      "label": "light accesos?vista=family 1440",
+      "violations": []
+    },
+    {
+      "label": "light accesos?vista=professional 1440",
+      "violations": []
+    },
+    {
+      "label": "light consentimiento",
+      "violations": []
+    },
+    {
+      "label": "light mensaje",
+      "violations": []
+    },
+    {
+      "label": "light selector",
+      "violations": []
+    },
+    {
+      "label": "light información y desarrollador",
+      "violations": []
+    },
+    {
+      "label": "negative bienvenida 390",
+      "violations": []
+    },
+    {
+      "label": "negative inicio 390",
+      "violations": []
+    },
+    {
+      "label": "negative salud 390",
+      "violations": []
+    },
+    {
+      "label": "negative registros 390",
+      "violations": []
+    },
+    {
+      "label": "negative tendencias 390",
+      "violations": []
+    },
+    {
+      "label": "negative comprender 390",
+      "violations": []
+    },
+    {
+      "label": "negative bienestar 390",
+      "violations": []
+    },
+    {
+      "label": "negative controles 390",
+      "violations": []
+    },
+    {
+      "label": "negative circulo 390",
+      "violations": []
+    },
+    {
+      "label": "negative familia/ana 390",
+      "violations": []
+    },
+    {
+      "label": "negative profesional 390",
+      "violations": []
+    },
+    {
+      "label": "negative informe 390",
+      "violations": []
+    },
+    {
+      "label": "negative perfil 390",
+      "violations": []
+    },
+    {
+      "label": "negative preferencias 390",
+      "violations": []
+    },
+    {
+      "label": "negative accesos?vista=family 390",
+      "violations": []
+    },
+    {
+      "label": "negative accesos?vista=professional 390",
+      "violations": []
+    },
+    {
+      "label": "negative bienvenida 1440",
+      "violations": []
+    },
+    {
+      "label": "negative inicio 1440",
+      "violations": []
+    },
+    {
+      "label": "negative salud 1440",
+      "violations": []
+    },
+    {
+      "label": "negative registros 1440",
+      "violations": []
+    },
+    {
+      "label": "negative tendencias 1440",
+      "violations": []
+    },
+    {
+      "label": "negative comprender 1440",
+      "violations": []
+    },
+    {
+      "label": "negative bienestar 1440",
+      "violations": []
+    },
+    {
+      "label": "negative controles 1440",
+      "violations": []
+    },
+    {
+      "label": "negative circulo 1440",
+      "violations": []
+    },
+    {
+      "label": "negative familia/ana 1440",
+      "violations": []
+    },
+    {
+      "label": "negative profesional 1440",
+      "violations": []
+    },
+    {
+      "label": "negative informe 1440",
+      "violations": []
+    },
+    {
+      "label": "negative perfil 1440",
+      "violations": []
+    },
+    {
+      "label": "negative preferencias 1440",
+      "violations": []
+    },
+    {
+      "label": "negative accesos?vista=family 1440",
+      "violations": []
+    },
+    {
+      "label": "negative accesos?vista=professional 1440",
+      "violations": []
+    },
+    {
+      "label": "negative consentimiento",
+      "violations": []
+    },
+    {
+      "label": "negative mensaje",
+      "violations": []
+    },
+    {
+      "label": "negative selector",
+      "violations": []
+    },
+    {
+      "label": "negative información y desarrollador",
+      "violations": []
+    }
+  ],
+  "expectedFailures": [
+    {
+      "case": "Logo Markab bloqueado intencionalmente",
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8000/static/images/branding/markab-logo-normal.webp",
+          "error": "net::ERR_FAILED"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "status": "passed"
+}

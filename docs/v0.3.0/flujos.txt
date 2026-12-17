@@ -1,0 +1,108 @@
+VITALLIVE 0.3.0 — URL Y FLUJOS IMPLEMENTADOS
+Fecha: 16/12/2026. Todos los datos e interacciones son ficticios.
+
+BASE local Django:   http://127.0.0.1:8000/
+BASE estática:       http://127.0.0.1:4173/dist/
+Archivo local:      dist/index.html junto a dist/static/
+URL = BASE + fragmento. No se creó/verificó una URL pública en esta tarea.
+Ejemplo: http://127.0.0.1:4173/dist/#familia/ana
+Los parámetros vista van dentro del fragmento: #perfil?vista=family.
+
+Se conservan 16 pantallas y las 21 variantes canónicas anteriores:
+Personal: #bienvenida #inicio #salud #registros #tendencias #comprender
+          #bienestar #controles #circulo #perfil #preferencias
+Familiar: #familia #familia/ana #perfil?vista=family
+          #preferencias?vista=family #accesos?vista=family
+Profesional: #profesional #informe #perfil?vista=professional
+             #preferencias?vista=professional #accesos?vista=professional
+
+Los menús conservan cuatro destinos por perspectiva. El selector global abre su
+inicio equivalente; en Perfil/preferencias conserva la sección y cambia vista.
+Las rutas específicas imponen su perspectiva. #accesos sin vista válida pasa a
+#accesos?vista=family; ruta desconocida a bienvenida; persona desconocida a familia.
+#familiar sigue como alias de detalle de Ana. Los segmentos sobrantes mantienen
+la tolerancia del enrutador anterior. Las rutas HTTP /tendencias/ no son pantallas.
+
+P01 MOTOR
+JSON de escenario -> estado inicial pausado (64 registros, 06:45)
+  -> [Reproducir / Siguiente evento]
+  -> siguiente evento, con registros únicos y fechados
+  -> historial + últimos valores + reloj
+  -> renderizar las tres perspectivas desde el mismo estado
+  -> repetir hasta evento 12 (76 registros, 22:00)
+  -> detener y deshabilitar avance/reproducción.
+Pausar cancela el único vencimiento. Navegar no reinicia ni crea relojes.
+
+P02 SEGUIMIENTO PERSONAL
+#inicio -> tarjeta -> (detalle de registro) -> #tendencias
+#inicio / #salud -> #registros -> últimos valores + historial desplegable
+#tendencias -> indicador y 7/30/90 días respecto al reloj simulado
+  -> solo puntos existentes -> SVG + tabla con fecha, valor, fuente y contexto.
+#comprender -> #circulo / #controles. #bienestar conserva intención temporal.
+#controles -> (preparación conceptual) -> #registros; no agenda real.
+
+P03 CONSENTIMIENTO
+#circulo / #perfil personal -> (persona vinculada y borrador)
+  -> modificar categorías -> casilla explícita
+  -> Confirmar permisos para Elena/Isabel
+  -> aplicar exclusivamente esa selección -> actualizar receptora y revisión.
+Sin casilla: error y foco, sin guardar. Cancelar: sin cambios.
+Cambiar persona con borrador modificado:
+  -> aviso -> seguir editando / descartar explícitamente y cambiar.
+Revocar todo -> borrador vacío -> casilla y confirmación -> estado vacío,
+  manteniendo vínculo e identidad; ningún historial o gráfico revocado visible.
+
+P04 FAMILIAR
+#familia (personas vinculadas) -> seleccionar Ana -> #familia/ana
+  -> últimos registros autorizados + momento/fuente/contexto
+  -> historiales y evolución autorizados (selección de indicador)
+  -> (elegir mensaje) -> (confirmar acompañamiento)
+  -> interacción con emisor/destinataria/hora/secuencia -> #inicio de Ana.
+Los controles de simulación siguen disponibles. Cero categorías no elimina el vínculo.
+
+P05 PROFESIONAL
+#profesional (personas vinculadas) -> seleccionar Ana
+  -> detalle dentro de la misma pantalla, sin nueva ruta
+  -> registros autorizados + historia + tendencia y tabla
+  -> estado: sin registros / pendiente / revisada
+  -> Registrar revisión simulada (solo si pendiente)
+  -> guardar IDs autorizados y nota genérica -> interacción para Ana.
+Detalle -> Personas vinculadas vuelve a lista dentro de #profesional.
+#informe es acceso directo válido al resumen filtrado; volver conserva el detalle.
+El menú también llega a #accesos?vista=professional. No hay PDF ni consulta real.
+
+P06 RETROALIMENTACIÓN Y CICLO
+Mensaje de Elena -----+
+                     +-> interacciones recientes de #inicio de Ana
+Revisión de Isabel ---+   (orden cronológico, desempate por secuencia)
+                              |
+Nuevo registro autorizado / nueva autorización no cubierta
+                              |
+                     revisión pasa a pendiente
+                              |
+                     Isabel registra otra revisión
+Revocar -> recalcular sobre IDs que siguen autorizados, sin valores antiguos.
+
+RECORRIDOS
+Libre: sin secuencia obligatoria, estado común durante toda la navegación.
+Guía: #inicio -> #tendencias -> #comprender -> #circulo -> #familia -> #profesional.
+  Propone avanzar eventos, autorizar pulso a Elena, confirmar mensaje y revisión,
+  finalizar y volver a Ana. No exige completar acciones para continuar.
+Exposición: #inicio -> #circulo -> #profesional, avance manual, objetivo ~20 s.
+Ambos ofrecen Anterior/Continuar/Salir y no crean un segundo reloj.
+
+REINICIO
+#perfil de cualquier vista -> (confirmación) -> cancelar o reiniciar.
+Confirmar -> cancelar reloj/temporizadores pendientes -> estado inicial exacto
+  -> preferencias, permisos, registros, revisiones e interacciones originales
+  -> pulso/semana, sin recorrido, bienvenida personal, simulación pausada.
+Recargar también restaura el escenario; pestañas independientes sin persistencia.
+Volver a bienvenida por un enlace no equivale a reiniciar.
+
+ENTREGA
+Fuentes -> pruebas Django/motor/navegador -> export_static -> dist/
+  -> ZIP local comprobado contra dist/. GitHub Pages conserva el flujo manual
+  existente; esta tarea no publica ni crea repositorios o servicios remotos.
+
+Los diagramas describen visualización e interacciones del demostrador. El JSON
+completo es inspeccionable; no existe control de acceso para datos reales.

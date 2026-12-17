@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "automaticStart": true,
+  "after26Events": "Actualización automática · Día 3 · Evento 2 de 12",
+  "uniqueRecords": 90,
+  "noVisibleIntroButton": true,
+  "lightIntroBackground": true,
+  "errors": []
+}

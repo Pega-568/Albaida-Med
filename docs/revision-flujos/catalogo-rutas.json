@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-16",
+  "bases": {
+    "django": "http://127.0.0.1:8000/",
+    "static": "http://127.0.0.1:4173/dist/",
+    "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html",
+    "public": null
+  },
+  "note": "Los par?metros vista van dentro del fragmento; no se verific? URL p?blica.",
+  "canonicalVariants": 21,
+  "screenCount": 16,
+  "routes": [
+    {
+      "id": "U01",
+      "fragment": "#bienvenida",
+      "mode": "personal",
+      "screen": "bienvenida",
+      "purpose": "Entrada",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#bienvenida",
+        "static": "http://127.0.0.1:4173/dist/#bienvenida",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#bienvenida"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U02",
+      "fragment": "#inicio",
+      "mode": "personal",
+      "screen": "inicio",
+      "purpose": "Resumen de Ana",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#inicio",
+        "static": "http://127.0.0.1:4173/dist/#inicio",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#inicio"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U03",
+      "fragment": "#salud",
+      "mode": "personal",
+      "screen": "salud",
+      "purpose": "Seguimiento",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#salud",
+        "static": "http://127.0.0.1:4173/dist/#salud",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#salud"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U04",
+      "fragment": "#registros",
+      "mode": "personal",
+      "screen": "registros",
+      "purpose": "Registros",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#registros",
+        "static": "http://127.0.0.1:4173/dist/#registros",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#registros"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U05",
+      "fragment": "#tendencias",
+      "mode": "personal",
+      "screen": "tendencias",
+      "purpose": "Gr?fico y tabla",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#tendencias",
+        "static": "http://127.0.0.1:4173/dist/#tendencias",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#tendencias"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U06",
+      "fragment": "#comprender",
+      "mode": "personal",
+      "screen": "comprender",
+      "purpose": "Contexto",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#comprender",
+        "static": "http://127.0.0.1:4173/dist/#comprender",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#comprender"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U07",
+      "fragment": "#bienestar",
+      "mode": "personal",
+      "screen": "bienestar",
+      "purpose": "Intenci?n temporal",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#bienestar",
+        "static": "http://127.0.0.1:4173/dist/#bienestar",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#bienestar"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U08",
+      "fragment": "#controles",
+      "mode": "personal",
+      "screen": "controles",
+      "purpose": "Control ficticio",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#controles",
+        "static": "http://127.0.0.1:4173/dist/#controles",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#controles"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U09",
+      "fragment": "#circulo",
+      "mode": "personal",
+      "screen": "circulo",
+      "purpose": "Destinatarios y permisos",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#circulo",
+        "static": "http://127.0.0.1:4173/dist/#circulo",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#circulo"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U10",
+      "fragment": "#perfil",
+      "mode": "personal",
+      "screen": "perfil",
+      "purpose": "Perfil de Ana",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#perfil",
+        "static": "http://127.0.0.1:4173/dist/#perfil",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#perfil"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U11",
+      "fragment": "#preferencias",
+      "mode": "personal",
+      "screen": "preferencias",
+      "purpose": "Accesibilidad",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#preferencias",
+        "static": "http://127.0.0.1:4173/dist/#preferencias",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#preferencias"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U12",
+      "fragment": "#familia",
+      "mode": "family",
+      "screen": "familia",
+      "purpose": "Resumen de Elena",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#familia",
+        "static": "http://127.0.0.1:4173/dist/#familia",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#familia"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U13",
+      "fragment": "#familia/ana",
+      "mode": "family",
+      "screen": "familiar",
+      "purpose": "Detalle de Ana para Elena",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#familia/ana",
+        "static": "http://127.0.0.1:4173/dist/#familia/ana",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#familia/ana"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U14",
+      "fragment": "#perfil?vista=family",
+      "mode": "family",
+      "screen": "perfil",
+      "purpose": "Perfil de Elena",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#perfil?vista=family",
+        "static": "http://127.0.0.1:4173/dist/#perfil?vista=family",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#perfil?vista=family"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U15",
+      "fragment": "#preferencias?vista=family",
+      "mode": "family",
+      "screen": "preferencias",
+      "purpose": "Accesibilidad familiar",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#preferencias?vista=family",
+        "static": "http://127.0.0.1:4173/dist/#preferencias?vista=family",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#preferencias?vista=family"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U16",
+      "fragment": "#accesos?vista=family",
+      "mode": "family",
+      "screen": "accesos",
+      "purpose": "Autorizado para Elena",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#accesos?vista=family",
+        "static": "http://127.0.0.1:4173/dist/#accesos?vista=family",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#accesos?vista=family"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U17",
+      "fragment": "#profesional",
+      "mode": "professional",
+      "screen": "profesional",
+      "purpose": "Resumen para Isabel",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#profesional",
+        "static": "http://127.0.0.1:4173/dist/#profesional",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#profesional"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U18",
+      "fragment": "#informe",
+      "mode": "professional",
+      "screen": "informe",
+      "purpose": "Informe HTML",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#informe",
+        "static": "http://127.0.0.1:4173/dist/#informe",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#informe"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U19",
+      "fragment": "#perfil?vista=professional",
+      "mode": "professional",
+      "screen": "perfil",
+      "purpose": "Perfil de Isabel",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#perfil?vista=professional",
+        "static": "http://127.0.0.1:4173/dist/#perfil?vista=professional",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#perfil?vista=professional"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U20",
+      "fragment": "#preferencias?vista=professional",
+      "mode": "professional",
+      "screen": "preferencias",
+      "purpose": "Accesibilidad profesional",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#preferencias?vista=professional",
+        "static": "http://127.0.0.1:4173/dist/#preferencias?vista=professional",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#preferencias?vista=professional"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    },
+    {
+      "id": "U21",
+      "fragment": "#accesos?vista=professional",
+      "mode": "professional",
+      "screen": "accesos",
+      "purpose": "Autorizado para Isabel",
+      "urls": {
+        "django": "http://127.0.0.1:8000/#accesos?vista=professional",
+        "static": "http://127.0.0.1:4173/dist/#accesos?vista=professional",
+        "file": "file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html#accesos?vista=professional"
+      },
+      "requiresJavaScript": true,
+      "persistsStateAcrossReload": false
+    }
+  ]
+}

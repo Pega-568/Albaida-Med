@@ -1,0 +1,28 @@
+flowchart TD
+  JSON["Escenario determinista JSON"] --> STATE["Estado único por pestaña"]
+  CLOCK["Un reloj: reproducir / pausar / siguiente"] --> EVENT["Evento ficticio fechado"]
+  JSON --> CLOCK
+  EVENT --> STATE
+  STATE --> ANA["Ana: #inicio / #registros / #tendencias"]
+  ANA --> PERM["#circulo: borrador y consentimiento por persona"]
+  PERM --> FILTER["Filtro de categorías actuales"]
+  STATE --> FILTER
+  FILTER --> FAM["Elena: #familia → seleccionar Ana → #familia/ana"]
+  FILTER --> PRO["Isabel: #profesional → seleccionar Ana"]
+  PRO --> REPORT["#informe: registros e historia filtrados"]
+  FAM --> MSG["Seleccionar y confirmar mensaje ficticio"]
+  PRO --> REVIEW["Registrar revisión de IDs autorizados"]
+  MSG --> INTER["Interacciones con momento y secuencia"]
+  REVIEW --> INTER
+  INTER --> ANA
+  REVIEW --> COVER["Cobertura de IDs revisados"]
+  COVER --> STATUS{"¿Hay IDs visibles sin revisar?"}
+  FILTER --> STATUS
+  EVENT --> STATUS
+  STATUS -->|"Sin IDs visibles"| EMPTY["Sin registros autorizados"]
+  STATUS -->|"Sí"| PENDING["Información pendiente"]
+  STATUS -->|"No"| DONE["Información revisada"]
+  PENDING --> REVIEW
+  STATUS --> ANA
+  PERM -->|"Revocar: confirmar selección"| FILTER
+  RESET["Perfil: confirmar reinicio"] -->|"Cancela reloj y restaura originales"| STATE

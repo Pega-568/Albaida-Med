@@ -1,0 +1,378 @@
+VITALLIVE — REPORTE INTEGRAL DEL FUNCIONAMIENTO ACTUAL
+Revisión del código y ejecución local: 16 de diciembre de 2026
+Versión de marca/experiencia: 0.2.0
+
+1. QUÉ ES ACTUALMENTE
+
+VitalLive demuestra cómo una persona puede conocer registros de salud ficticios,
+explorar su evolución y decidir qué categorías comparte con alguien de su familia
+y con una profesional. Las tres perspectivas recorren la misma historia.
+
+Hay una experiencia funcional de navegación, gráficos, permisos por destinatario,
+diálogos, recorridos y accesibilidad. Los procesos de atención se representan con
+ejemplos: no existen consultas reales, captura de mediciones, reserva de citas,
+envío de mensajes, interpretación clínica, usuarios autenticados ni persistencia.
+
+El producto se puede ejecutar de dos formas:
+  A. Django en desarrollo: sirve el documento desde / y sus recursos estáticos.
+  B. Entrega estática: dist/index.html junto a dist/static/, sin servidor Django.
+     Se puede abrir como archivo local o publicar en un alojamiento estático.
+
+El navegador ejecuta la lógica de interacción en ambos casos. Django prepara el
+HTML y exporta la entrega; no procesa las decisiones del usuario durante el uso.
+
+2. INVENTARIO Y RESPONSABILIDADES
+
+manage.py
+  Entrada a check, test, runserver y export_static.
+
+vitallive/settings.py
+  Configuración Django, plantillas, archivos estáticos y aplicaciones instaladas.
+  DATABASES={} y ausencia de autenticación/sesiones instaladas.
+  DEBUG=True y hosts locales: configuración orientada a desarrollo del demostrador.
+  Idioma configurado es-ec; zona America/Guayaquil. El guion usa fechas fijas.
+
+vitallive/urls.py + demo/urls.py
+  Una única ruta de aplicación: /. No existen endpoints /api ni rutas Django
+  independientes para cada pantalla. Las rutas #... pertenecen al navegador.
+
+demo/views.py
+  demo_context() lee scenarios.json en cada renderizado/exportación y entrega
+  scenario, brand y asset_prefix. index() renderiza templates/base.html.
+
+demo/data/scenarios.json
+  Escenario de Ana, registros, series, familiar, control, profesional, marca,
+  destinatarios y permisos iniciales. El JSON completo se integra en el HTML
+  mediante json_script con id demo-data, sin petición de datos posterior.
+
+templates/base.html
+  Contenedor, navegación, cabecera, aviso de demo, pantallas incluidas, pie,
+  diálogo compartido, aviso temporal y JSON. Carga CSS y JavaScript locales.
+
+templates/welcome.html; templates/personal/*; templates/family/index.html;
+templates/professional/index.html; templates/shared.html
+  Las 16 secciones data-screen. Permanecen en el mismo documento y se muestran
+  u ocultan según el fragmento. familiar es el nombre interno del detalle de Ana.
+
+templates/components/icons.html + landscape.html; static/icons/favicon.svg
+  Símbolos SVG, ilustración decorativa e icono del sitio. Sin proveedores externos.
+
+static/js/app.js
+  Estado efímero, enrutador hash, navegación, gráficos SVG/tablas, diálogos,
+  editor de permisos, perspectivas, recorridos, bienestar y reinicio.
+
+static/css/styles.css
+  Identidad, componentes, adaptación a pantallas, foco, preferencias y impresión.
+  Navegación lateral en escritorio y barra inferior en móvil.
+
+demo/management/commands/export_static.py
+  Genera index.html con recursos relativos, .nojekyll y copia static/.
+
+dist/ y demostrador-estatico.zip
+  Entrega generada. Su contenido funcional coincide con las fuentes revisadas.
+  El ZIP contiene index.html, .nojekyll y los tres recursos estáticos de la entrega.
+
+demo/tests.py y tests/browser.cjs
+  Cinco pruebas Django y suite de navegador con Playwright/axe.
+
+.github/workflows/pages.yml
+  Flujo manual para construir y publicar dist/ mediante GitHub Pages.
+
+README.md y docs/*.md
+  Documentación previa de arquitectura, navegación, pruebas, exposición,
+  identidad, revisión inicial y publicación. revision-inicial.md describe el
+  punto de partida histórico; sus problemas originales no son el estado actual.
+
+package.json y package-lock.json
+  Herramientas de pruebas; versión del paquete 0.1.0, distinta de la marca 0.2.0.
+  Node y sus dependencias no se necesitan para usar la entrega estática.
+
+.venv/, node_modules/, __pycache__/ y test-results/
+  Entorno, dependencias y residuos de ejecución; no contienen procesos de producto.
+  No se inspeccionó el código interno completo de dependencias de terceros ni los
+  perfiles temporales del navegador. Se revisó el código propio y sus entregables.
+
+3. PERSONAS, DATOS Y PERMISOS DE ARRANQUE
+
+Ana Mendoza, 48 años: perspectiva personal; titular ficticia de los registros.
+Elena Mendoza: hermana de Ana; perspectiva familiar; destinatario elena.
+Dra. Isabel Torres: medicina familiar; perspectiva profesional; destinatario isabel.
+Solo existe una persona vinculada en la familia: Ana. No hay altas ni invitaciones.
+
+Registros fijos del 14 de diciembre de 2026:
+  pulse:    Pulso en reposo, 72 lpm, 08:30, registro manual ilustrativo.
+  pressure: Presión arterial, 118/76 mmHg, 08:30, registro manual ilustrativo.
+  sleep:    Descanso, 7 h 20 min, 07:00, registro ilustrativo de descanso.
+
+Control ficticio: 18 de diciembre de 2026, 10:00; seguimiento de bienestar,
+Dra. Isabel Torres; Centro de bienestar · Ejemplo.
+
+Categoría             Elena inicialmente    Isabel inicialmente
+Pulso (pulse)         No                    Sí
+Presión (pressure)    Sí                    Sí
+Descanso (sleep)      No                    No
+Controles (controls)  Sí                    Sí
+
+Las categorías autorizadas se consultan en modo de solo lectura. El familiar y
+la profesional no modifican registros. El usuario de la demo puede cambiar de
+perspectiva libremente; ese cambio representa un papel y no autentica una cuenta.
+
+4. ARRANQUE Y ENRUTAMIENTO
+
+1) Se obtiene index.html y se cargan CSS, JavaScript y favicon locales.
+2) app.js lee demo-data y crea el estado inicial con una copia de permissions.
+3) Registra eventos de interacción, hashchange y redimensionamiento.
+4) navigate(true) interpreta location.hash; si está vacío usa bienvenida.
+5) Determina perspectiva, valida ruta/persona y cierra cualquier diálogo abierto.
+6) Muestra una sola sección .screen, actualiza menú, avatar, perfil y breadcrumb.
+7) Renderiza el contenido dinámico necesario y el panel de recorrido si está activo.
+8) Actualiza document.title y lleva el desplazamiento al principio.
+9) En cambios posteriores enfoca #main; cada cambio de hash puede entrar al
+   historial del navegador. Las correcciones de rutas usan location.replace().
+
+El fragmento contiene sus propios parámetros: #perfil?vista=family. No equivale
+a colocar ?vista=family antes del #. El servidor no recibe el fragmento.
+Los selectores de indicador/período, permisos y diálogos no crean URL independientes.
+
+5. PROCESOS DE USUARIO
+
+P01. Entrada y elección de exploración
+  Entrada: #bienvenida o URL sin fragmento.
+  Acciones: iniciar recorrido de seis pasos; exposición de tres escenas;
+  exploración libre; acceso directo a personal, familiar o profesional.
+  Resultado: cambia la pantalla/perspectiva. No se crea sesión de servidor.
+
+P02. Cambiar de perspectiva
+  Entrada: selector de cabecera; también botón de Accesos.
+  Se abre un diálogo con las tres perspectivas.
+  Desde Perfil o preferencias se mantiene esa sección al cambiar vista.
+  Desde cualquier otra sección se abre #inicio, #familia o #profesional.
+  Los permisos y preferencias actuales sobreviven al cambio mientras no se recargue.
+  Volver a bienvenida cambia a modo personal, pero no reinicia los demás cambios.
+
+P03. Inicio personal y Mi salud
+  #inicio reúne últimos registros, acceso a tendencias, comprensión, bienestar,
+  próximo control y círculo. #salud organiza los accesos al seguimiento.
+  El texto «1 tema por revisar» es un enlace editorial fijo a #comprender;
+  no es una alerta calculada, pendiente registrado ni detección clínica.
+
+P04. Consultar registros y su detalle
+  Entrada: botones de registros en #inicio o #registros.
+  showRecord(id) busca pulse, pressure o sleep y abre un diálogo con valor,
+  unidad, fecha, procedencia y explicación fija del escenario.
+  «Ver su evolución» fija state.metric y lleva a #tendencias con ese indicador.
+  No hay formularios para crear, corregir, eliminar o importar mediciones.
+
+P05. Explorar tendencias
+  Entrada: #tendencias; inicio, salud o diálogo de registro.
+  Permite elegir pulso, presión sistólica o descanso y 7, 30 o 90 días.
+  Usa las series incluidas en scenarios.json: 7 puntos para semana y 12 para
+  mes/trimestre. 30 y 90 días son amplitudes temporales, no 30/90 mediciones.
+  trendDates() distribuye fechas entre inicio y fin; fecha final fija: 14/12/2026.
+  chartSVG() dibuja SVG ajustando el eje vertical al rango y al ancho disponible.
+  Hay títulos en los puntos, descripción accesible y tabla de datos desplegable.
+  La presión representada es solo sistólica; el registro completo es 118/76.
+  Descanso se representa en horas decimales: 7.333 aproxima 7 h 20 min.
+  El valor destacado es el último registro fijo; cambiar período no calcula una media.
+  Cambiar controles actualiza la vista sin solicitud de red ni cambio de URL.
+  La selección dura durante la navegación; vuelve a pulso/semana al reiniciar.
+
+P06. Comprender y preparar preguntas
+  Entrada: #comprender, desde inicio, salud o el recorrido.
+  Presenta texto fijo sobre contexto, procedencia y continuidad del cuidado.
+  Salidas: #circulo para compartir; #controles para preparar un encuentro;
+  enlace de regreso a #salud. No hay formulario ni generación de interpretación.
+  El diagrama no presupone un enlace directo Tendencias -> Comprender:
+  el recorrido guiado hace ese salto; en libre se vuelve por navegación/Inicio.
+
+P07. Seleccionar una intención de bienestar
+  Entrada: #bienestar. Opciones: pausa, caminata o conectar con alguien.
+  Solo una intención puede quedar seleccionada. Pulsarla otra vez la deselecciona.
+  Actualiza aria-pressed y el mensaje de estado; no crea tareas ni recordatorios.
+  Sobrevive a cambiar pantalla. Reinicio/recarga elimina la selección.
+
+P08. Consultar control y preparar encuentro
+  Entrada: #controles o enlace del inicio.
+  Muestra la cita ilustrativa. «Preparar mi encuentro» abre un diálogo con ideas
+  fijas y un enlace a #registros. Las ideas no son campos ni lista editable.
+  No reserva, confirma, reprograma o cancela citas; no envía recordatorios.
+
+P09. Consultar círculo y abrir permisos
+  Entrada: #circulo, rotulado «Mi familia» en el menú personal.
+  Incluye a Elena e Isabel como destinatarios y acceso a la perspectiva familiar.
+  El botón general abre el último destinatario seleccionado (Elena al arrancar).
+  Cada tarjeta abre directamente los permisos de su persona.
+  También se accede desde «Lo que decides compartir» en Perfil personal.
+
+P10. Editar, confirmar o cancelar permisos
+  showPermissions() exige modo personal y clona state.sharing en un borrador.
+  El diálogo deja elegir destinatario y activar/desactivar cuatro categorías.
+  Los interruptores solo cambian draft; cada cambio desmarca el consentimiento.
+  Cambiar destinatario reconstruye el editor y también deja el consentimiento vacío.
+  Confirmar sin casilla muestra error y enfoca la casilla, sin aplicar cambios.
+  Con la casilla marcada copia únicamente draft[recipient] a state.sharing[recipient],
+  cierra el diálogo y muestra un aviso de confirmación.
+  Cancelar, Escape o cerrar sin confirmar no aplican el borrador.
+  Los cambios se consultan al entrar a la vista familiar/profesional o Accesos.
+
+  Particularidad: se pueden preparar borradores para ambas personas, pero la
+  confirmación guarda solo el destinatario visible. Para cambiar a ambos conviene
+  confirmar uno y luego abrir/confirmar el otro. No existe «guardar todos».
+
+P11. Revocar información compartida
+  En el editor, «Revocar todo para esta persona» pone las cuatro categorías del
+  borrador en false. Todavía exige marcar consentimiento y confirmar.
+  Tras confirmar se ocultan los valores de esa persona en sus pantallas.
+  No cambia los permisos del otro destinatario ni elimina los datos fuente.
+  La identidad de Ana, textos de historia y contexto fijo siguen apareciendo.
+  Recargar/reiniciar restaura los permisos iniciales; la revocación no es persistente.
+
+P12. Consultar acompañamiento familiar
+  #familia muestra a Ana y el resumen actual de categorías autorizadas a Elena.
+  «Ver lo que Ana comparte» abre #familia/ana; renderFamily() añade los valores,
+  fechas y procedencia autorizados, con mensaje vacío si no hay categorías.
+  Desde el detalle se consultan #accesos?vista=family o mensajes de ejemplo.
+  Se comparte la misma Ana de la perspectiva personal. No hay otras familias.
+
+P13. Simular un mensaje
+  Desde #familia/ana se abre un diálogo con tres frases predefinidas.
+  Elegir una cierra el diálogo y muestra un aviso que indica que no se envió.
+  No se escribe texto libre, no hay destinatario remoto ni historial de mensajes.
+
+P14. Consultar acompañamiento profesional
+  #profesional renderiza sharedRecords('isabel'), resumen de permisos e historial
+  conceptual con dos fechas fijas. Si pressure está autorizado, añade el gráfico
+  semanal de presión sistólica y su tabla; si se revoca, no renderiza ese gráfico.
+  El historial es texto de escenario y resumen actual, no un registro de auditoría.
+  Ofrece #informe y navegación a Accesos y Perfil. No permite editar ni prescribir.
+
+P15. Consultar informe
+  #informe presenta la identidad de Ana y categorías autorizadas para Isabel,
+  con fechas/procedencia y texto para el encuentro. Regreso a #profesional.
+  Es HTML en pantalla; no hay generación ni descarga de PDF, firma o envío.
+  El CSS tiene reglas de impresión utilizables desde el navegador.
+
+P16. Consultar accesos
+  #accesos?vista=family muestra sharedRecords('elena').
+  #accesos?vista=professional muestra sharedRecords('isabel').
+  Es una consulta de datos autorizados; no ofrece edición de permisos.
+  Para cambiarlos se usa el selector, se vuelve a Ana y se abre su editor.
+  #accesos sin vista válida se normaliza a la perspectiva familiar.
+
+P17. Perfil y ayuda
+  #perfil identifica al personaje de la perspectiva actual.
+  Incluye ayuda, reinicio, preferencias y enlace a bienvenida para otra perspectiva.
+  La edición de permisos aparece solo en modo personal.
+  La ayuda abre un diálogo con instrucciones, inicio de recorridos y enlace a
+  preferencias conservando la vista actual. No hay soporte remoto ni cuenta editable.
+
+P18. Accesibilidad y preferencias
+  #preferencias ofrece texto mayor, contraste reforzado, menos movimiento y vista
+  sencilla. Los interruptores modifican clases de body y anuncian el cambio.
+  La vista sencilla oculta ilustraciones y complementos, incluyendo daily-note y
+  circle-preview; los destinos principales siguen disponibles por navegación.
+  El CSS respeta también prefers-reduced-motion del sistema.
+  «Restablecer preferencias» solo quita esas cuatro clases; conserva permisos,
+  bienestar, gráfico y recorrido. Navegar mantiene preferencias; recargar las borra.
+
+P19. Recorrido guiado
+  Secuencia: inicio -> tendencias -> comprender -> circulo -> familia -> profesional.
+  Se inicia desde bienvenida o ayuda. Se avanza manualmente con Continuar;
+  incluye Anterior y Salir. El último botón finaliza y deja exploración libre
+  en la última pantalla, conservando los cambios hechos durante la sesión.
+  El panel no impone completar consentimiento u otras acciones para avanzar.
+  La navegación normal sigue disponible. Si entra a un paso conocido actualiza
+  el índice; en otras pantallas puede conservar la instrucción del último paso.
+  Los 30–60 segundos son una duración sugerida, no un cronómetro ni una medición.
+
+P20. Exposición breve
+  Secuencia: inicio -> circulo -> profesional. Controles manuales equivalentes.
+  «Menos de 20 segundos» es un guion sugerido. No hay reproducción automática.
+  Recargar pierde el modo de recorrido aunque conserve el fragmento de pantalla.
+
+P21. Reiniciar demostración
+  Desde Perfil abre una confirmación. Cancelar conserva la sesión.
+  Confirmar crea defaults(): pulso, semana, Ana, bienestar vacío, modo personal,
+  permisos iniciales, sin recorrido, paso cero. Borra borrador y vuelve a Elena
+  como destinatario inicial. Quita clases de preferencias y restablece controles,
+  mensajes y tablas desplegables. Renderiza contenido y navega a #bienvenida.
+  No borra el historial de navegación del navegador ni crea una sesión nueva remota.
+
+P22. Consultar información de la demo y cerrar diálogos
+  El pie abre «Una ventana a lo que podemos ser» con marca, versión y alcance;
+  incluye enlace a bienvenida. No cambia estado al consultar información.
+  Todos los diálogos usan el mismo <dialog>: cierre por botón, Escape y clic
+  exterior al rectángulo. El foco se mantiene dentro y se devuelve al origen
+  cuando sigue disponible. Navegar a otra pantalla también cierra el diálogo.
+  Los avisos de resultado se anuncian y se ocultan aproximadamente a los 6 s.
+
+6. ESTADO Y PERSISTENCIA
+
+Estado inicial de JavaScript:
+  period=week; metric=pulse; family=ana; wellbeing=null; mode=personal;
+  sharing=copia de permissions; tour=null; step=0.
+Variables auxiliares: draft=null; recipient=elena; foco previo y temporizadores.
+Las preferencias se reflejan en clases de body y atributos de los controles.
+
+Durante navegación hash:
+  Se conservan selecciones, preferencias y permisos confirmados en esa página.
+  El modo se deduce de la ruta; un enlace personal devuelve al modo personal.
+Durante recarga o apertura en otra pestaña:
+  Se crea un estado independiente desde el escenario inicial.
+  La ruta y la vista codificadas en el fragmento pueden conservarse.
+  Indicador, período, permisos, preferencias, bienestar y recorridos no van en la URL.
+Al pulsar Atrás:
+  Se recupera una pantalla anterior, no una copia histórica de permisos/selecciones.
+
+No se crearon cookies, localStorage, sessionStorage ni IndexedDB en las pruebas.
+No hay WebSocket, fetch, mensajería remota ni service worker en la app propia.
+La carga HTTP de HTML/CSS/JS sigue siendo tráfico de red cuando se usa un servidor.
+Tras cargar, las interacciones no necesitan red. La copia file:// también funciona.
+No hay caché de aplicación que garantice recargar un sitio público sin conexión.
+
+7. EXPORTACIÓN, ENTREGA Y PUBLICACIÓN
+
+Desarrollo local:
+  .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+  Abrir http://127.0.0.1:8000/#bienvenida
+
+Comprobación y construcción:
+  .\.venv\Scripts\python.exe manage.py check
+  .\.venv\Scripts\python.exe manage.py test
+  .\.venv\Scripts\python.exe manage.py export_static
+
+export_static carga el mismo contexto, usa asset_prefix='./static/', escribe
+dist/index.html, crea .nojekyll y copia static/. Rechaza raíz del proyecto,
+destinos externos y varias carpetas de fuentes protegidas.
+El destino alternativo debe mantenerse en una carpeta dedicada de salida.
+El exportador combina la copia con lo existente; no limpia archivos obsoletos.
+Tampoco regenera automáticamente demostrador-estatico.zip.
+
+Prueba HTTP de la entrega:
+  .\.venv\Scripts\python.exe -m http.server 4173 --bind 127.0.0.1
+  Abrir http://127.0.0.1:4173/dist/#bienvenida
+El archivo también se abre directamente manteniendo index.html junto a static/.
+
+Publicación preparada en .github/workflows/pages.yml:
+  workflow_dispatch -> checkout -> Python 3.12 -> instalar requirements ->
+  pruebas Django -> export_static -> configurar Pages -> subir dist -> desplegar.
+No se dispara automáticamente por push y no ejecuta la suite Playwright.
+Requiere repositorio y Pages configurados. La carpeta revisada no tiene .git y
+no se encontró URL pública declarada. Esta revisión no ejecutó publicación remota.
+
+8. LÍMITES DEL MODELO ACTUAL
+
+Los permisos filtran categorías renderizadas para cada perspectiva. Todos los
+datos fuente ya están dentro del HTML descargado y el selector permite ser Ana.
+Esta interacción es adecuada para el escenario ficticio; no implementa control
+de acceso entre usuarios reales. La revocación tampoco oculta identidad/textos fijos.
+
+El escenario, varias fechas, nombres y controles están repetidos entre JSON,
+plantillas y cadenas JavaScript. Algunas secciones JSON son descriptivas o
+redundantes; cambiar solo el JSON no generaliza toda la app a otra persona.
+Los «Hoy» de los registros y la fecha de inicio pertenecen al guion de diciembre
+de 2026: no se actualizan con el reloj del dispositivo.
+
+La funcionalidad comprobada es la experiencia del demostrador. Convertirla en
+plataforma multiusuario requiere definir e implementar procesos adicionales;
+esas funciones futuras no forman parte de los diagramas del estado actual.

@@ -1,0 +1,38 @@
+{
+  "version": "0.3.0",
+  "verifiedAt": "2026-12-16T20:32:45.352338+00:00",
+  "status": "passed",
+  "python": "3.12.10",
+  "browser": "160.0.8195.19",
+  "django": {
+    "checks": "passed",
+    "testsPassed": 6
+  },
+  "model": {
+    "testsPassed": 12
+  },
+  "connected": {
+    "status": "passed",
+    "steps": 23,
+    "additionalGroups": 6,
+    "layouts": 16,
+    "axeAudits": 11
+  },
+  "regression": {
+    "scope": "complete",
+    "layouts": 252,
+    "axeAudits": 52,
+    "interactionGroups": 8,
+    "storage": {
+      "local": 0,
+      "session": 0,
+      "databases": 0
+    },
+    "errors": [],
+    "resourceFailures": []
+  },
+  "totalLayouts": 268,
+  "totalAxeAudits": 63,
+  "axeViolations": 0,
+  "screenshots": 27
+}

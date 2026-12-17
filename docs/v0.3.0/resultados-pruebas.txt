@@ -1,0 +1,80 @@
+VITALLIVE 0.3.0 — RESULTADOS FINALES EJECUTADOS, 16/12/2026
+
+ENTORNO
+Windows; Python 3.12.10; Django 5.2.20; Chromium 160.0.8195.19.
+Playwright y axe-core ya disponibles en el proyecto. Sin dependencias nuevas
+obligatorias para usar el demostrador.
+
+RESULTADO FINAL
+manage.py check: sin incidencias.
+manage.py test: 6 pruebas aprobadas, 0 fallos.
+node --test tests/simulation.cjs: 12 pruebas aprobadas, 0 fallos.
+node tests/connected.cjs: 23 pasos integrales, 6 grupos adicionales,
+  16 comprobaciones de diseño y 11 auditorías axe, todo aprobado.
+node tests/browser.cjs: 252 comprobaciones de diseño, 52 auditorías axe
+  y 8 grupos de interacciones, todo aprobado; scope=complete.
+
+Total de diseño: 268 comprobaciones.
+Total de axe: 63 auditorías, 0 incidencias registradas.
+Sin errores de JavaScript/consola ni recursos fallidos en las pasadas finales.
+Sin cookies, localStorage, sessionStorage ni bases IndexedDB en la regresión.
+27 capturas actualizadas: 19 de regresión y 8 del flujo conectado.
+
+ORDEN Y ALCANCE
+Se ejecutó primero la línea base 0.2.0: check, cinco pruebas Django y regresión.
+El primer intento base registró favicon interrumpido por navegación; el segundo
+pasó completo. Los dos JSON y las fuentes 0.2.0 se conservan en baseline/.
+
+Después del motor se ejecutaron 12 pruebas sin DOM. Tras integrar las perspectivas
+se ejecutó la secuencia de 23 pasos con estados adicionales. La primera regresión
+0.3.0 detectó desbordamiento en Registros a 320 px y texto al 200%; se corrigió
+antes de la pasada final. Las seis pruebas Django incluyen la nueva comprobación
+del ZIP real en una carpeta temporal y no sobrescriben el archivo de entrega.
+
+Una pasada posterior completó las verificaciones de interfaz pero terminó por
+un favicon con net::ERR_ABORTED. La suite ahora espera networkidle antes de
+abandonar documentos y antes de desactivar la red: no oculta fallos de recursos.
+Un intento adicional agotó la espera del título; la ruta aislada cargó bien y la
+repetición final completa pasó. Se informa ese incidente de ejecución sin atribuir
+una causa no demostrada a la aplicación.
+
+La ejecución conjunta npm test pasó motor y flujo conectado; su tramo de regresión
+fue el que registró el favicon. Tras ajustar únicamente la espera del comprobador,
+se ejecutó de nuevo la regresión completa y pasó. No se afirma que una ejecución
+única previa de npm test hubiera terminado correctamente.
+
+COBERTURA SIGNIFICATIVA
+Motor: escenario inicial, IDs únicos, cronología, ausencia de futuros, frecuencias
+distintas, series derivadas, un temporizador, pausa/paso/fin, permisos independientes,
+mensajes idempotentes, revisión por IDs, autorización/revocación y reinicio exacto.
+
+Conectado: 23 pasos del requisito; mensaje y revisión recibidos por Ana; pendientes
+por información nueva; borrador protegido; revocación en todas las vistas receptoras;
+sin valores derivados antiguos; foco e historiales preservados; reproducción al
+navegar, fin de 76 registros, reinicio durante reproducción y recarga.
+
+Regresión: 21 variantes en 320/360/390/430/768/1440; preferencias y texto 200% en
+320/768/1440; guías; consentimiento/cancelación; Atrás y carga directa; teclado,
+diálogos y Escape; Django, HTTP bajo subdirectorio, archivo local y uso sin red.
+
+EVIDENCIA
+resumen-validacion.json           Resumen legible por máquinas.
+connected-results.json            Pasos, comprobaciones, diseños y auditorías nuevas.
+../browser-results.json           Matriz completa de regresión actual.
+integridad-entrega.json           Hashes y comparación fuente/dist/ZIP.
+capturas/ y ../screenshots/        Capturas finales.
+baseline/                        Fuentes y pruebas anteriores al desarrollo.
+
+INTEGRIDAD DE ENTREGA
+HTML renderizado desde fuentes coincide con dist/index.html al leer texto.
+Los cuatro recursos de static/ coinciden byte a byte con dist/static/.
+El ZIP contiene exactamente las seis entradas de dist/, con los mismos bytes:
+index.html, .nojekyll, static/css/styles.css, static/icons/favicon.svg,
+static/js/app.js y static/js/simulation.js. Archivo ZIP sin errores de integridad.
+Marca, HTML/JSON, package.json y package-lock.json identifican 0.3.0.
+
+LÍMITES
+Chromium y resoluciones emuladas. No se probaron Safari, Firefox, dispositivos
+físicos ni lectores de pantalla reales; no se afirma conformidad WCAG integral.
+No se evaluó ni se ejecutó un despliegue remoto. Sin evaluación clínica, servicios
+médicos, autenticación real, seguridad de datos reales o persistencia entre sesiones.

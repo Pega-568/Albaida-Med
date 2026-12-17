@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-16T21:37:03.495771+00:00",
+  "product": "Albaida",
+  "developer": "Markab Studio",
+  "functionalVersion": "0.3.0",
+  "status": "passed",
+  "djangoTests": 6,
+  "modelTests": 12,
+  "connectedSteps": 23,
+  "brandingGroups": 10,
+  "lifecycleCheck": "passed",
+  "layouts": {
+    "branding": 296,
+    "regression": 252,
+    "connected": 16
+  },
+  "axeAudits": {
+    "branding": 72,
+    "regression": 52,
+    "connected": 11
+  },
+  "axeViolations": 0,
+  "unexpectedConsoleErrors": 0,
+  "unexpectedResourceFailures": 0,
+  "injectedImageFailureTests": 1,
+  "originalsUnchanged": true,
+  "htmlMatchesSources": true,
+  "staticResourceCount": 15,
+  "zipEntryCount": 17,
+  "zipMatchesDist": true,
+  "newBrandScreenshots": 33,
+  "totalLayouts": 564,
+  "totalAxeAudits": 135
+}

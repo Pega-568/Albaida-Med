@@ -1,0 +1,27 @@
+SALIDAS OBSERVADAS EN ESTA REVISIÓN — 16/12/2026
+
+Orden: .\.venv\Scripts\python.exe manage.py check
+System check identified no issues (0 silenced).
+
+Orden: .\.venv\Scripts\python.exe manage.py test
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.440s
+
+OK
+Found 5 test(s).
+System check identified no issues (0 silenced).
+
+Nota: el caso de exportación imprimió también la carpeta temporal creada por
+TemporaryDirectory; esa carpeta se retiró al finalizar la prueba.
+
+Suite tests/browser.cjs ejecutada completa, con destinos de salida separados:
+OK: 252 revisiones de diseño, 52 auditorías axe y 8 grupos de interacciones.
+
+Orden: node docs/revision-flujos/evidencias/casos-adicionales.cjs
+OK: 9 casos adicionales documentados.
+
+Comprobación posterior de documentos y catálogo:
+21 variantes canónicas coinciden con la matriz de la suite existente.
+16 pantallas data-screen declaradas en las plantillas.
+Hashes de archivos funcionales y entrega sin cambios desde su registro.

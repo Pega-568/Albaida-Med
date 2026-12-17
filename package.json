@@ -1,0 +1,17 @@
+{
+  "name": "vitallive-demo-checks",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Herramientas opcionales de verificación; el demostrador no requiere Node.",
+  "scripts": {
+    "test": "node --test tests/simulation.cjs && node tests/connected.cjs && node tests/browser.cjs && npm run test:branding",
+    "test:model": "node --test tests/simulation.cjs",
+    "test:connected": "node tests/connected.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:branding": "node tests/branding.cjs && node tests/intro-lifecycle.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "playwright": "^1.57.0"
+  }
+}

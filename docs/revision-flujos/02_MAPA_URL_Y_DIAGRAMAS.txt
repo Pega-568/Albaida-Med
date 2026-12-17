@@ -1,0 +1,454 @@
+VITALLIVE — MAPA DE URL Y DIAGRAMAS DE FLUJO ACTUALES
+Fecha: 16/12/2026. Fuente principal: static/js/app.js y templates/.
+
+0. CONVENCIONES
+
+[Pantalla #ruta]   = sección visible; cambia el fragmento de URL.
+(Diálogo: nombre)  = ventana modal; no cambia la URL ni crea una página.
+{Condición}        = decisión lógica.
+-->               = transición por acción/enlace o evento indicado.
+<-->              = ida y regreso por los controles indicados.
+==>               = transferencia de datos, no navegación.
+
+Estos diagramas describen lo implementado. No hay pasos implícitos de registro,
+inicio de sesión, adquisición de mediciones, cobro, consulta médica o envío real.
+Las secuencias de los recorridos están separadas de los enlaces de exploración.
+
+1. CÓMO CONSTRUIR LAS URL
+
+BASE_DJANGO  = http://127.0.0.1:8000/
+BASE_ESTATICA= http://127.0.0.1:4173/dist/
+BASE_ARCHIVO = file:///D:/Proyectos_Pegasus/VitalLive/dist/index.html
+BASE_PUBLICA= URL del alojamiento final; no configurada/verificada en esta revisión.
+
+URL = BASE + FRAGMENTO
+Ejemplo: http://127.0.0.1:4173/dist/#familia/ana
+
+Los ejemplos locales solo funcionan con el servidor correspondiente iniciado.
+Una IA puede sustituir BASE conservando el fragmento completo.
+Para publicación bajo otra subcarpeta no se cambian los fragmentos.
+
+CORRECTO: BASE#perfil?vista=family
+  ?vista=family está dentro del fragmento y lo interpreta JavaScript.
+DISTINTO: BASE?vista=family#perfil
+  El enrutador no lee esa query HTTP: #perfil se interpreta como personal.
+
+CORRECTO EN DJANGO: http://127.0.0.1:8000/#tendencias
+SIN RUTA DE APP:    http://127.0.0.1:8000/tendencias/ -> HTTP 404
+
+2. CATÁLOGO CANÓNICO COMPLETO: 21 VARIANTES
+
+ID   Fragmento                          Perspectiva    Pantalla interna/función
+U01  #bienvenida                        personal       bienvenida / entrada
+U02  #inicio                            personal       inicio / resumen de Ana
+U03  #salud                             personal       salud / hub de seguimiento
+U04  #registros                         personal       registros / últimos valores
+U05  #tendencias                        personal       tendencias / gráfico y tabla
+U06  #comprender                        personal       comprender / contexto fijo
+U07  #bienestar                         personal       bienestar / intención temporal
+U08  #controles                         personal       controles / cita ficticia
+U09  #circulo                           personal       circulo / personas y permisos
+U10  #perfil                            personal       perfil / opciones de Ana
+U11  #preferencias                       personal       preferencias / accesibilidad
+U12  #familia                           family         familia / resumen de Elena
+U13  #familia/ana                       family         familiar / detalle de Ana
+U14  #perfil?vista=family               family         perfil / opciones de Elena
+U15  #preferencias?vista=family          family         preferencias / accesibilidad
+U16  #accesos?vista=family               family         accesos / autorizado a Elena
+U17  #profesional                       professional   profesional / resumen Isabel
+U18  #informe                           professional   informe / HTML autorizado
+U19  #perfil?vista=professional         professional   perfil / opciones de Isabel
+U20  #preferencias?vista=professional    professional   preferencias / accesibilidad
+U21  #accesos?vista=professional         professional   accesos / autorizado a Isabel
+
+Hay 16 secciones data-screen, no 21 páginas HTML independientes. Perfil,
+preferencias y Accesos reutilizan una misma sección para distintas perspectivas.
+catalogo-rutas.json incluye estas 21 variantes con URL local completa.
+
+3. MENÚ PRINCIPAL POR PERSPECTIVA
+
+Personal (Ana):
+  Inicio      -> #inicio
+  Mi salud    -> #salud
+  Mi familia  -> #circulo   [círculo personal, incluye familiar y profesional]
+  Perfil      -> #perfil
+
+Familiar (Elena):
+  Inicio      -> #familia?vista=family
+  Compartido  -> #familia/ana?vista=family
+  Accesos     -> #accesos?vista=family
+  Perfil      -> #perfil?vista=family
+
+Profesional (Isabel):
+  Inicio      -> #profesional?vista=professional
+  Informe     -> #informe?vista=professional
+  Accesos     -> #accesos?vista=professional
+  Perfil      -> #perfil?vista=professional
+
+En rutas específicas de familiar/profesional, vista es redundante: el modo se
+deduce de la ruta. Por eso #informe y #informe?vista=professional son equivalentes.
+En Perfil, preferencias y Accesos sí identifica el contexto compartido.
+Cabecera: avatar -> Perfil de la vista; «Tu experiencia» -> preferencias de la vista.
+Marca y «Explorar otra perspectiva» de Perfil -> #bienvenida.
+
+4. DIAGRAMA GENERAL DE EXPLORACIÓN
+
+                         [BASE o #bienvenida]
+                                  |
+          +-----------------------+------------------------+
+          |                       |                        |
+   «Cuidar de mí»         «Acompañar familia»       «Mirada profesional»
+   «Explorar libre»               |                        |
+          v                       v                        v
+       [#inicio]              [#familia]             [#profesional]
+          |                       |                        |
+          |                  [#familia/ana]             [#informe]
+          |                       |                        |
+          |                (Mensajes simulados)       resumen HTML
+          |                       |                        |
+          |              [#accesos?vista=family]          |
+          |                                  [#accesos?vista=professional]
+          |
+          +--> [#registros] --> (Detalle de registro)
+          |                            |
+          |                            +--> [#tendencias: indicador elegido]
+          +--> [#tendencias]
+          +--> [#comprender] --> [#circulo]
+          |         |
+          |         +--> [#controles]
+          +--> [#bienestar]
+          +--> [#controles] --> (Preparar encuentro) --> [#registros]
+          +--> [#circulo] --> (Editor de permisos)
+
+Desde el menú personal: [#salud] abre #tendencias, #registros, #bienestar,
+#controles, #circulo y #comprender. Estas subsecciones de salud vuelven a #salud
+por su enlace de regreso; #circulo se conecta por el menú principal.
+
+Desde las tres perspectivas están disponibles el menú de su contexto, el selector
+global, Perfil, preferencias, bienvenida y el diálogo informativo del pie.
+Las flechas representan entradas visibles, no una obligación de seguir ese orden.
+
+5. DIAGRAMA DEL SELECTOR GLOBAL
+
+[Cualquier pantalla] --> (Elegir una perspectiva)
+                                  |
+                    {¿Pantalla actual es Perfil
+                         o preferencias?}
+                          /             \
+                        Sí               No
+                        |                |
+          conserva la sección       abre inicio del papel
+          añade vista elegida       elegido:
+                        |                |
+      #perfil?vista=...             personal     -> #inicio
+      #preferencias?vista=...       family       -> #familia
+                                    professional -> #profesional
+
+Desde Accesos el selector abre un inicio; no conserva la pantalla Accesos.
+Cambiar papel no modifica permisos confirmados ni preferencias de esta página.
+
+6. DIAGRAMA DE SEGUIMIENTO PERSONAL
+
+[#inicio] ----------------------------> [#tendencias]
+    |
+    +--> [#registros] --> (Elegir pulse / pressure / sleep)
+    |                          |
+    +--> (Registro del inicio) -+
+                               v
+                      (Detalle del registro)
+                               |
+                       «Ver su evolución»
+                               |
+                   metric = indicador del registro
+                               v
+                        [#tendencias]
+                               |
+             +-----------------+----------------+
+             |                                  |
+       Elegir indicador                   Elegir período
+       pulse/pressure/sleep               week/month/quarter
+             |                                  |
+             +-----------------+----------------+
+                               |
+           data.trends[metric][period] + fechas fijas
+                               |
+                    SVG + valor fijo + tabla
+                               |
+                 cambiar controles repite render
+
+La URL se mantiene #tendencias: no contiene metric ni period.
+Una recarga restablece pulso y semana aunque el fragmento siga en tendencias.
+Comprender se alcanza desde Inicio/Mi salud o por Continuar del recorrido;
+la pantalla Tendencias no contiene un enlace directo a Comprender.
+
+7. DIAGRAMA EXACTO DE CONSENTIMIENTO Y REVOCACIÓN
+
+[#circulo] o [#perfil personal]
+            |
+     «Elegir qué comparto» / tarjeta / «Lo que decides compartir»
+            |
+       {mode == personal?}
+        /             \
+      No               Sí
+      |                |
+ aviso sin editar    draft = copia de permisos actuales
+                       |
+               (Editor de permisos)
+                       |
+       +---------------+-------------------+-------------------+
+       |               |                   |                   |
+  Destinatario     Interruptor         «Revocar todo»       Cerrar/Cancelar
+  elena/isabel     de categoría        de esta persona       Escape/exterior
+       |               |                   |                   |
+  cambia editor    cambia draft        cuatro false            |
+  consentimiento   consentimiento      en draft                |
+  desmarcado       desmarcado          sin consentimiento       |
+       |               |                   |                   |
+       +---------------+-------------------+                   |
+                       |                                       |
+               «Confirmar permisos»                            |
+                       |                                       |
+              {¿casilla marcada?}                              |
+                /             \                                |
+              No               Sí                              |
+              |                |                               |
+       error visible y     state.sharing[recipient]              |
+       foco en casilla     = copia draft[recipient]              |
+              |                |                               |
+         sigue abierto    cierra + aviso                  cierra sin aplicar
+                               |
+                     entrar a vistas receptoras
+                               |
+              +----------------+----------------+
+              |                                 |
+         Elena/family                      Isabel/professional
+         usa sharing.elena                 usa sharing.isabel
+              |                                 |
+         #familia                          #profesional
+         #familia/ana                      #informe
+         #accesos?vista=family              #accesos?vista=professional
+
+REGLAS IMPORTANTES DEL DIAGRAMA:
+  - Confirmar guarda solo el destinatario mostrado, no ambos borradores.
+  - Revocar también necesita consentimiento y Confirmar.
+  - Cerrar sin confirmar deja state.sharing intacto.
+  - Las categorías se filtran al renderizar las pantallas correspondientes.
+  - Con cero categorías aparece «Sin información compartida».
+  - Con pressure=false para Isabel desaparece su gráfico y su tabla.
+  - Nombre/edad/historia ficticia permanecen; no son categorías del editor.
+  - El JSON completo sigue incluido en el archivo. El filtro es de demostración.
+  - Recarga/reinicio restaura permisos iniciales de Elena e Isabel.
+
+8. DIAGRAMA FAMILIAR Y MENSAJE
+
+[#familia: Elena]
+    |
+ resumen de categorías autorizadas a Elena
+    |
+ «Ver lo que Ana comparte»
+    v
+[#familia/ana: detalle de Ana]
+    |
+    +--> #accesos?vista=family --> (Selector) --> inicio elegido
+    |
+    +--> (Un mensaje para Ana)
+                 |
+         tres opciones predefinidas
+                 |
+           pulsar una opción
+                 |
+         cerrar diálogo + aviso
+         «Mensaje simulado; no se ha enviado»
+
+No se crea conversación, mensaje almacenado o comunicación por red.
+Detalle -> «Inicio familiar» devuelve a #familia.
+
+9. DIAGRAMA PROFESIONAL E INFORME
+
+[#profesional: Isabel]
+        |
+        +--> categorías sharing.isabel habilitadas
+        |
+        +--> {pressure autorizado?}
+        |             /       \
+        |           Sí         No
+        |           |          |
+        |     SVG semanal    sin gráfico/tabla
+        |     + tabla
+        |
+        +--> historial conceptual fijo + resumen actual
+        |
+        +--> «Ver informe de ejemplo» --> [#informe]
+        |                                      |
+        |                          mismas categorías para Isabel
+        |                          + fechas/procedencia/contexto
+        |                                      |
+        |                             «Inicio profesional»
+        |                                      |
+        +<-------------------------------------+
+
+Menú profesional -> #accesos?vista=professional -> consulta del mismo permiso.
+No hay firma, exportación PDF, diagnósticos ni edición de la historia.
+
+10. DIAGRAMA DE PERFIL, PREFERENCIAS Y REINICIO
+
+[#perfil con vista actual]
+         |
+         +--> (Ayuda) --> iniciar guía / exposición / preferencias de esa vista
+         +--> [#preferencias con vista actual]
+         |                |
+         |         activar/desactivar cuatro opciones
+         |                |
+         |         clases CSS y aviso de estado
+         |                |
+         |         «Restablecer preferencias»
+         |                |
+         |         solo preferencias a valores iniciales
+         |
+         +--> (Reiniciar demostración)
+         |                |
+         |          {¿Confirmar?}
+         |            /       \
+         |          No         Sí
+         |          |          |
+         |       cerrar     defaults + quitar preferencias
+         |                  + restablecer controles
+         |                  + cerrar tablas
+         |                  + #bienvenida
+         |
+         +--> (Permisos) [solo perfil personal]
+         +--> [#bienvenida: explorar otra perspectiva]
+
+Volver a bienvenida no equivale a confirmar reinicio.
+Reinicio no elimina el historial Atrás/Adelante del navegador.
+
+11. DIAGRAMA DE RECORRIDOS: SON CONTROLES MANUALES
+
+GUIADO, iniciado desde Bienvenida o Ayuda:
+  #inicio -> #tendencias -> #comprender -> #circulo -> #familia -> #profesional
+    1/6        2/6           3/6           4/6         5/6         6/6
+
+EXPOSICIÓN, iniciada desde Bienvenida o Ayuda:
+  #inicio -> #circulo -> #profesional
+    1/3        2/3          3/3
+
+  Continuar -> siguiente pantalla de la secuencia.
+  Anterior -> paso previo (desde el segundo).
+  Finalizar -> oculta panel, conserva la última pantalla y el estado actual.
+  Salir -> oculta panel, conserva la pantalla y activa exploración libre.
+  Recargar -> pierde recorrido y selecciones, conserva la ruta de la URL.
+
+Se permite avanzar sin abrir el editor o confirmar permisos. El recorrido guía
+la exposición; no valida que se haya completado un proceso de consentimiento.
+Las duraciones sugeridas no son esperas, temporizadores ni avance automático.
+
+12. DIAGRAMA DEL FLUJO DE DATOS
+
+demo/data/scenarios.json
+          |
+          ==> demo_context() ==> contexto {scenario, brand, asset_prefix}
+                                  |
+                     +------------+----------------+
+                     |                             |
+             Django index(request)          comando export_static
+                     |                             |
+              base.html renderizado          dist/index.html
+                     |                             |
+                     +--------------+--------------+
+                                    |
+                      documento con JSON #demo-data
+                                    |
+                          app.js parsea el JSON
+                                    |
+                         estado inicial en memoria
+                                    |
+          +-------------------------+-------------------------+
+          |                         |                         |
+     tendencias                permisos confirmados        preferencias
+     + series                  + filtro por persona       + bienestar
+          |                         |                         |
+       SVG/tabla               vistas receptoras         CSS/mensajes
+          |                         |                         |
+          +-------------------------+-------------------------+
+                                    |
+                          solo navegador de esa pestaña
+                                    |
+                          recargar / reiniciar
+                                    |
+                       restaurar escenario inicial
+
+No hay flecha de escritura a scenarios.json, base de datos, APIs o servidor.
+Abrir otra pestaña empieza otra copia independiente, sin sincronización.
+
+13. DIAGRAMA DE CONSTRUCCIÓN Y PUBLICACIÓN
+
+FUENTES: JSON + plantillas + static/
+                      |
+                manage.py check/test
+                      |
+                manage.py export_static
+                      |
+              dist/index.html + static/ + .nojekyll
+                      |
+              +-------+----------------------+------------------+
+              |                              |                  |
+         abrir archivo                   servidor HTTP       GitHub Actions
+         local                           estático            manual configurado
+              |                              |                  |
+       file:///.../index.html          http://.../dist/      build -> subir dist
+                                                                |
+                                                             desplegar Pages
+                                                                |
+                                                         URL pública del sitio
+
+El flujo de Actions existente incluye las pruebas Django antes de exportar.
+No incluye check separado, suite de navegador ni generación del ZIP.
+La publicación de Pages está preparada en código, sin ejecución remota en esta
+revisión. El ZIP existente se comparó; el exportador no lo reconstruye.
+
+14. CASOS DE RESOLUCIÓN Y URL NO CANÓNICAS
+
+Entrada                          Resultado actual
+Sin fragmento                    pantalla bienvenida; no obliga a escribir el hash.
+#ruta-inexistente                replace a #bienvenida.
+#familia/persona-inexistente     replace a #familia.
+#accesos                         replace a #accesos?vista=family.
+#accesos?vista=personal          replace a #accesos?vista=family.
+#accesos?vista=invalida          replace a #accesos?vista=family.
+#perfil?vista=invalida           Perfil personal; no normaliza la URL.
+#preferencias?vista=personal     Preferencias personales; variante válida redundante.
+#inicio?vista=family             Inicio personal; la ruta específica prevalece.
+#familia/ana?vista=professional  Detalle familiar; la ruta específica prevalece.
+#informe?vista=family            Informe profesional; la ruta específica prevalece.
+#familiar                        Alias interno válido: detalle familiar de Ana.
+#inicio/sobrante                 Muestra Inicio: ignora ese segundo segmento.
+#familia/ana/sobrante             Muestra detalle de Ana: ignora el tercer segmento.
+
+No usar variantes toleradas para documentar enlaces principales. La normalización
+es parcial y no se aplica validación estricta de todos los segmentos/parámetros.
+Los parámetros extra no crean funciones ni autorizaciones adicionales.
+
+15. DIÁLOGOS Y CAMBIOS SIN URL PROPIA
+
+D01 Selector global de perspectiva: cabecera o Accesos.
+D02 Detalle de registro: Inicio/Registros -> valor y enlace a tendencias.
+D03 Editor de permisos: Círculo/Perfil personal -> borrador y consentimiento.
+D04 Ayuda: Perfil -> instrucciones y recorridos.
+D05 Confirmación de reinicio: Perfil -> confirmar/cancelar.
+D06 Mensajes ficticios: Detalle familiar -> tres opciones.
+D07 Preparación del encuentro: Controles -> ideas fijas y Registros.
+D08 Información de la demo: pie -> versión, alcance y Bienvenida.
+
+Además, abrir/cerrar tablas e historial, elegir bienestar, modificar preferencias,
+cambiar indicador/período y los avisos de resultado no crean otra URL.
+Existe un handler family-permissions en el código sin botón asociado en las
+plantillas actuales. No se incluye como paso accesible del flujo de usuario.
+
+16. ARTEFACTOS PARA REUTILIZACIÓN
+
+ASCII: este archivo, UTF-8, sin dependencia de un visor.
+Mermaid: mapa-flujo.mmd, diagrama general editable.
+Datos: catalogo-rutas.json, 21 variantes y sus URL locales completas.
+
+La publicación de un visor de diagramas o un enlace compartible externo no se
+realizó. El mapa de URL describe la aplicación actual y no supone una URL remota.

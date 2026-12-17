@@ -1,0 +1,54 @@
+VITALLIVE 0.3.0 — MATRICES DE PERMISOS E INTERACCIONES
+
+MATRIZ DE PERMISOS INICIALES
+Categoría                  Ana       Elena        Isabel
+Ritmo cardíaco (pulse)      Propios   No           Sí
+Presión (pressure)         Propios   Sí           Sí
+Descanso (sleep)           Propios   No           No
+Actividad (activity)       Propios   No           No
+Controles (controls)       Propios   Sí           Sí
+
+Ana administra únicamente el destinatario seleccionado, con borrador y casilla
+de consentimiento. El botón identifica a la persona. Un cambio de destinatario
+con borrador modificado exige conservarlo o descartarlo explícitamente.
+Cancelar conserva los permisos confirmados. Revocar todo requiere confirmar.
+
+Cada categoría autorizada permite consultar su último registro, procedencia,
+contexto, historial y evolución disponibles, tanto existentes como posteriores.
+Controles concede lectura de la cita ficticia y no se considera medición revisable.
+Revocar elimina categoría y datos derivados de las vistas receptoras, tablas e
+informe. La relación, identidad y posibilidad de acompañar permanecen.
+
+MATRIZ DE INTERACCIONES
+Acción                    Quién             Consecuencia observable
+Siguiente evento          Cualquier vista   Nuevo registro en historia de Ana;
+                                           solo lo ven receptoras autorizadas.
+Reproducir / pausar        Cualquier vista   Un reloj compartido; persiste al navegar.
+Confirmar permisos        Ana               Cambia solo la destinataria identificada;
+                                           recalcula visibilidad y revisión de Isabel.
+Revocar categoría         Ana               Desaparecen todos sus valores e historia
+                                           de las vistas de esa destinataria.
+Seleccionar a Ana         Elena             Abre detalle familiar en #familia/ana.
+Confirmar mensaje         Elena             Crea interacción en el inicio de Ana,
+                                           con frase, emisor y momento simulado.
+Seleccionar a Ana         Isabel            Abre detalle dentro de #profesional.
+Registrar revisión        Isabel            Cubre IDs autorizados; Ana recibe revisión
+                                           y ambas ven el estado de seguimiento.
+Nuevo ID autorizado       Dispositivo/Ana   Revisión pendiente si no tiene cobertura.
+Restablecer preferencias  Cualquier vista   Solo las cuatro opciones visuales.
+Reiniciar                 Cualquier perfil Todo vuelve al escenario inicial pausado.
+
+ESTADOS DE REVISIÓN
+Sin registros autorizados  -> no hay mediciones visibles; revisar deshabilitado.
+Pendiente                  -> hay IDs visibles no cubiertos; se puede revisar.
+Revisada                   -> todos los IDs visibles están cubiertos; revisar
+                              de nuevo se deshabilita hasta que haya pendientes.
+
+MENSAJES
+Primero seleccionar; después confirmar. Cerrar/cancelar no crea interacción.
+Una misma frase en el mismo momento simulado se registra una sola vez.
+No hay campos de chat, envíos remotos ni almacenamiento persistente.
+
+VINCULACIÓN Y AUTORIZACIÓN SON DISTINTAS
+Elena e Isabel están previamente vinculadas a Ana. Tener cero categorías no
+elimina esa relación. No se implementan invitaciones, altas o cuentas reales.

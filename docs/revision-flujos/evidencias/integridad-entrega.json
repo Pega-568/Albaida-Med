@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-16T16:45:38.239908+00:00",
+  "htmlRenderMatchesDistText": true,
+  "assets": [
+    {
+      "source": "static/css/styles.css",
+      "dist": "dist/static/css/styles.css",
+      "sameBytes": true
+    },
+    {
+      "source": "static/icons/favicon.svg",
+      "dist": "dist/static/icons/favicon.svg",
+      "sameBytes": true
+    },
+    {
+      "source": "static/js/app.js",
+      "dist": "dist/static/js/app.js",
+      "sameBytes": true
+    }
+  ],
+  "zipEntries": [
+    {
+      "entry": ".nojekyll",
+      "sameBytesAsDist": true
+    },
+    {
+      "entry": "index.html",
+      "sameBytesAsDist": true
+    },
+    {
+      "entry": "static/css/styles.css",
+      "sameBytesAsDist": true
+    },
+    {
+      "entry": "static/icons/favicon.svg",
+      "sameBytesAsDist": true
+    },
+    {
+      "entry": "static/js/app.js",
+      "sameBytesAsDist": true
+    }
+  ],
+  "sha256": {
+    ".github/workflows/pages.yml": "5f99ab6f4690fbbac80abeb806af91b5ceb34a19a380c64125ca4692660b6d88",
+    "demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/data/scenarios.json": "9f6acab0ab1962ecabb6d51c744a797fc05fc3df5355241d00db4fbc3c2173a5",
+    "demo/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo/management/commands/export_static.py": "5429747930883ffab83162ed62f1aa8583aca6a224e3494918f84f72bc8736a4",
+    "demo/tests.py": "f4499ba278127b9630b2c201572384369f03a721831e9a771685400880e49c9c",
+    "demo/urls.py": "9cdf00fe69630ee62c84646d16e038b83d435411f4c72c0b3f83107c14123743",
+    "demo/views.py": "9177b095aa39719f267391a382ab16ac082142b7b828ce932e0b0c85839dde4f",
+    "demostrador-estatico.zip": "5d1ba3cc09c776567e4be46016c5e392e7d317113e0e6e11d45aa98014a33a21",
+    "dist/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dist/index.html": "23bf0e0f9436a2825f55a001d5279a3a4085b9895e5d43540a1e44be30ef41a3",
+    "dist/static/css/styles.css": "0705fcd7e62dd04f89b893b51133a413d0b17e71a7cfe7202278ce630917f937",
+    "dist/static/icons/favicon.svg": "e0b5988a0ebb47c4e4da4cca130a69aeddcdfff0b4c1d585c851a9185a2ef317",
+    "dist/static/js/app.js": "136c775967f90e3197afd4574503fea8566f40a7fe852b1aaccebea8ba576cc1",
+    "manage.py": "315de9a1118dbfe86c82898bd8c591096b6fefc5ee7e71a423cf394ce13f12cf",
+    "package-lock.json": "2bd12f1addf8e0f60ad24b2c2055a4dfb89f57fa9d9fb4d7693a013ab340c640",
+    "package.json": "6a77444641d5693872d7860e6c09b66df4411d6666a800ae3c203c199aedcb24",
+    "requirements.txt": "6671456f056af9566fadb75a5ddee61b8fcec52e60c2c977cb4d5204246a8cae",
+    "static/css/styles.css": "0705fcd7e62dd04f89b893b51133a413d0b17e71a7cfe7202278ce630917f937",
+    "static/icons/favicon.svg": "e0b5988a0ebb47c4e4da4cca130a69aeddcdfff0b4c1d585c851a9185a2ef317",
+    "static/js/app.js": "136c775967f90e3197afd4574503fea8566f40a7fe852b1aaccebea8ba576cc1",
+    "templates/base.html": "d15629091827dbed3890bc1e8b5288e9a5320b6032d6738625e65fc18c69600f",
+    "templates/components/icons.html": "60a3139271fadac5d53aeef083cc3a9f794a3ddac9d3a434a7eda73cf0c9871b",
+    "templates/components/landscape.html": "881ae47eee19f857322c867752873eeec6750972936e4a832bd9b881f20a438f",
+    "templates/family/index.html": "834580548d9094b36e4873b5d20fe51cfed8eb528b556770f8ebd01e15a9717e",
+    "templates/personal/circle.html": "16c93295951f5f5c184d3f38a4398af5244b7f0fabd13665f98161fb6e797732",
+    "templates/personal/health.html": "1b985276b9a206906616829ba018b47f740235c19705df5f5fc9d081e6ea68e4",
+    "templates/personal/home.html": "e90cb89065e3c83404b4b1a2f454fb94b31c3622999954dd654998af3f051551",
+    "templates/personal/profile.html": "bed10622c031f54b8bd57f1647ff3eaee4b5be4d07e39d00530b3f22661acf20",
+    "templates/professional/index.html": "0308a4e6793fbb9f51e2c1be7fd7141fe6b5d19514a446fc99bef4d02fd0e3a0",
+    "templates/shared.html": "84832b2c484680dd9b404ea570c6a42857b625fafd5af98908768199cbfcaa94",
+    "templates/welcome.html": "2cce9a9198c9cb5196cc0d8733638204197225f2baf806872cb93aba866f8b03",
+    "tests/browser.cjs": "e37a5270836d16d7f9c63c1df6691bc4364efc5af6c34ce9391db7deb1adef0c",
+    "vitallive/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vitallive/settings.py": "586c0af69f1d9cf9f4dc03e26fb8d284aa9af78135a2acd16fbf9fc991319ad3",
+    "vitallive/urls.py": "dd10ed92daa939490bd094dc8b99d316752476017d67365b9508f2a2b6a74976",
+    "vitallive/wsgi.py": "b403d2d047b283449934270719bf3490a892cbe6ec937bad80b8f953f3382e5e"
+  }
+}

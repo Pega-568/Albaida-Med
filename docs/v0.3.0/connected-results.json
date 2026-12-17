@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-16T22:09:07.459Z",
+  "version": "0.3.0",
+  "browser": "160.0.8195.19",
+  "steps": [
+    {
+      "step": 1,
+      "result": "passed",
+      "description": "Abrir demostrador"
+    },
+    {
+      "step": 2,
+      "result": "passed",
+      "description": "Estado inicial conocido de Ana"
+    },
+    {
+      "step": 3,
+      "result": "passed",
+      "description": "La actualización comienza automáticamente al entrar"
+    },
+    {
+      "step": 4,
+      "result": "passed",
+      "description": "Nuevo descanso disponible, sin generar otros indicadores artificialmente"
+    },
+    {
+      "step": 5,
+      "result": "passed",
+      "description": "Tendencia y tabla incorporan el mismo nuevo registro"
+    },
+    {
+      "step": 6,
+      "result": "passed",
+      "description": "Autorizar ritmo cardíaco a Elena"
+    },
+    {
+      "step": 7,
+      "result": "passed",
+      "description": "Seleccionar a Ana desde la perspectiva familiar"
+    },
+    {
+      "step": 8,
+      "result": "passed",
+      "description": "Elena consulta indicador autorizado"
+    },
+    {
+      "step": 9,
+      "result": "passed",
+      "description": "Avanzar al registro de ritmo cardíaco"
+    },
+    {
+      "step": 10,
+      "result": "passed",
+      "description": "Actualización familiar con valor, momento e historial compartidos"
+    },
+    {
+      "step": 11,
+      "result": "passed",
+      "description": "Confirmar acompañamiento una sola vez"
+    },
+    {
+      "step": 12,
+      "result": "passed",
+      "description": "Seleccionar a Ana en perspectiva profesional"
+    },
+    {
+      "step": 13,
+      "result": "passed",
+      "description": "Isabel conserva permisos independientes y no recibe descanso"
+    },
+    {
+      "step": 14,
+      "result": "passed",
+      "description": "Registrar revisión de los IDs actualmente autorizados"
+    },
+    {
+      "step": 15,
+      "result": "passed",
+      "description": "Regresar al inicio personal"
+    },
+    {
+      "step": 16,
+      "result": "passed",
+      "description": "Ana consulta mensaje y revisión con secuencia estable"
+    },
+    {
+      "step": 17,
+      "result": "passed",
+      "description": "Generar un registro nuevo de ritmo cardíaco autorizado"
+    },
+    {
+      "step": 18,
+      "result": "passed",
+      "description": "El seguimiento vuelve a pendiente; actividad no autorizada no lo había cambiado"
+    },
+    {
+      "step": 19,
+      "result": "passed",
+      "description": "Revocar ritmo cardíaco a Elena"
+    },
+    {
+      "step": 20,
+      "result": "passed",
+      "description": "Sin último valor, historial, detalle, tendencia ni tabla revocados para Elena"
+    },
+    {
+      "step": 21,
+      "result": "passed",
+      "description": "Isabel conserva el pulso y su revisión pendiente"
+    },
+    {
+      "step": 22,
+      "result": "passed",
+      "description": "Reiniciar la experiencia"
+    },
+    {
+      "step": 23,
+      "result": "passed",
+      "description": "Reloj, registros, permisos, revisión, interacciones y preferencias originales"
+    }
+  ],
+  "checks": [
+    "Borrador protegido, descarte explícito y cancelación sin aplicar",
+    "Nueva autorización pendiente, revisión, revocación completa y ausencia de datos derivados",
+    "Un reloj continúa al navegar; pausa, foco y tablas abiertas se conservan",
+    "El guion continúa en otro día, con registros únicos y sin detenerse",
+    "Reiniciar mantiene un único reloj automático: cinco eventos en veinte segundos",
+    "Recarga restaura el escenario original"
+  ],
+  "accessibility": [
+    {
+      "label": "mensaje seleccionado antes de confirmar",
+      "violations": []
+    },
+    {
+      "label": "borrador pendiente al cambiar destinatario",
+      "violations": []
+    },
+    {
+      "label": "inicio conectado 390",
+      "violations": []
+    },
+    {
+      "label": "familia/ana conectado 390",
+      "violations": []
+    },
+    {
+      "label": "profesional conectado 390",
+      "violations": []
+    },
+    {
+      "label": "informe conectado 390",
+      "violations": []
+    },
+    {
+      "label": "inicio conectado 1440",
+      "violations": []
+    },
+    {
+      "label": "familia/ana conectado 1440",
+      "violations": []
+    },
+    {
+      "label": "profesional conectado 1440",
+      "violations": []
+    },
+    {
+      "label": "informe conectado 1440",
+      "violations": []
+    },
+    {
+      "label": "simulación continua en otro día",
+      "violations": []
+    }
+  ],
+  "layouts": [
+    {
+      "label": "inicio",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "label": "familia/ana",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "label": "profesional",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "label": "informe",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "label": "inicio",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "label": "familia/ana",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "label": "profesional",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "label": "informe",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "label": "inicio",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "label": "familia/ana",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "label": "profesional",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "label": "informe",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "label": "inicio",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "label": "familia/ana",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "label": "profesional",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "label": "informe",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "status": "passed"
+}

@@ -1,0 +1,1119 @@
+{
+  "brand": {
+    "name": "Albaida",
+    "tagline": "Tu bienestar, a tu ritmo",
+    "version": "0.3.0",
+    "developer": "Markab Studio",
+    "message": "Conocer antes. Actuar a tiempo. Vivir mejor",
+    "intro": {
+      "fadeInMs": 450,
+      "holdMs": 1250,
+      "fadeOutMs": 500,
+      "skipOutMs": 120,
+      "reducedHoldMs": 250
+    },
+    "assets": {
+      "albaida": {
+        "logo": {
+          "light": "albaida-logo-normal.png",
+          "negative": "albaida-logo-negative.png"
+        },
+        "symbol": {
+          "light": "albaida-symbol-normal.webp",
+          "negative": "albaida-symbol-negative.webp"
+        }
+      },
+      "markab": {
+        "logo": {
+          "light": "markab-logo-normal.webp",
+          "negative": "markab-logo-negative.webp"
+        },
+        "symbol": {
+          "light": "markab-symbol-normal.webp",
+          "negative": "markab-symbol-negative.webp"
+        }
+      }
+    }
+  },
+  "people": {
+    "ana": {
+      "id": "ana",
+      "name": "Ana",
+      "fullName": "Ana Mendoza",
+      "age": 48,
+      "initials": "AM",
+      "color": "sage",
+      "story": "Quiere comprender mejor sus registros y mantener un seguimiento preventivo."
+    },
+    "elena": {
+      "id": "elena",
+      "name": "Elena",
+      "fullName": "Elena Mendoza",
+      "initials": "EM",
+      "color": "sage"
+    },
+    "isabel": {
+      "id": "isabel",
+      "name": "Isabel",
+      "fullName": "Dra. Isabel Torres",
+      "initials": "IT",
+      "color": "lavender",
+      "specialty": "Medicina familiar"
+    }
+  },
+  "links": [
+    {
+      "owner": "ana",
+      "recipient": "elena",
+      "perspective": "family",
+      "relation": "Hermana · Acompañamiento familiar"
+    },
+    {
+      "owner": "ana",
+      "recipient": "isabel",
+      "perspective": "professional",
+      "relation": "Medicina familiar · Seguimiento profesional"
+    }
+  ],
+  "device": {
+    "id": "device-demo",
+    "name": "Dispositivo simulado",
+    "description": "Fuente ficticia de registros. Sin conexión con sensores reales."
+  },
+  "metrics": {
+    "pulse": {
+      "label": "Ritmo cardíaco",
+      "unit": "lpm",
+      "icon": "heart",
+      "description": "Frecuencia ilustrativa del latido en distintos momentos y contextos. Una cifra aislada no es una evaluación de salud."
+    },
+    "pressure": {
+      "label": "Presión arterial",
+      "unit": "mmHg",
+      "icon": "activity",
+      "description": "Dos valores ilustrativos de una medición puntual. El gráfico representa únicamente la presión sistólica."
+    },
+    "sleep": {
+      "label": "Tiempo de descanso",
+      "unit": "h",
+      "icon": "moon",
+      "description": "Duración ilustrativa del sueño de una noche. Se registra al terminar ese período, no continuamente."
+    },
+    "activity": {
+      "label": "Actividad cotidiana",
+      "unit": "pasos",
+      "icon": "sun",
+      "description": "Pasos ficticios acumulados durante un día. El total comienza de nuevo en cada fecha del escenario."
+    }
+  },
+  "initialRecords": [
+    {
+      "id": "initial-2026-09-16-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 76,
+      "unit": "lpm",
+      "at": "2026-09-16T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-09-16-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        124,
+        80
+      ],
+      "unit": "mmHg",
+      "at": "2026-09-16T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-09-16-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 6.8,
+      "unit": "h",
+      "at": "2026-09-16T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-09-16-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4200,
+      "unit": "pasos",
+      "at": "2026-09-16T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-09-30-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 74,
+      "unit": "lpm",
+      "at": "2026-09-30T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-09-30-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        122,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-09-30T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-09-30-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7,
+      "unit": "h",
+      "at": "2026-09-30T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-09-30-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4500,
+      "unit": "pasos",
+      "at": "2026-09-30T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-10-14-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 75,
+      "unit": "lpm",
+      "at": "2026-10-14T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-10-14-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        123,
+        79
+      ],
+      "unit": "mmHg",
+      "at": "2026-10-14T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-10-14-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 6.9,
+      "unit": "h",
+      "at": "2026-10-14T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-10-14-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 3900,
+      "unit": "pasos",
+      "at": "2026-10-14T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-10-28-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 73,
+      "unit": "lpm",
+      "at": "2026-10-28T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-10-28-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        120,
+        77
+      ],
+      "unit": "mmHg",
+      "at": "2026-10-28T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-10-28-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.3,
+      "unit": "h",
+      "at": "2026-10-28T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-10-28-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5000,
+      "unit": "pasos",
+      "at": "2026-10-28T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-11-11-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 74,
+      "unit": "lpm",
+      "at": "2026-11-11T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-11-11-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        122,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-11-11T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-11-11-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.1,
+      "unit": "h",
+      "at": "2026-11-11T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-11-11-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4700,
+      "unit": "pasos",
+      "at": "2026-11-11T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-11-15-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 72,
+      "unit": "lpm",
+      "at": "2026-11-15T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-11-15-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        119,
+        76
+      ],
+      "unit": "mmHg",
+      "at": "2026-11-15T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-11-15-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.5,
+      "unit": "h",
+      "at": "2026-11-15T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-11-15-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5200,
+      "unit": "pasos",
+      "at": "2026-11-15T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-11-20-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 75,
+      "unit": "lpm",
+      "at": "2026-11-20T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-11-20-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        121,
+        77
+      ],
+      "unit": "mmHg",
+      "at": "2026-11-20T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-11-20-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7,
+      "unit": "h",
+      "at": "2026-11-20T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-11-20-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4900,
+      "unit": "pasos",
+      "at": "2026-11-20T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-11-25-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 73,
+      "unit": "lpm",
+      "at": "2026-11-25T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-11-25-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        120,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-11-25T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-11-25-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.2,
+      "unit": "h",
+      "at": "2026-11-25T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-11-25-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5400,
+      "unit": "pasos",
+      "at": "2026-11-25T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-01-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 74,
+      "unit": "lpm",
+      "at": "2026-12-01T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-01-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        122,
+        79
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-01T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-01-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.4,
+      "unit": "h",
+      "at": "2026-12-01T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-01-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5100,
+      "unit": "pasos",
+      "at": "2026-12-01T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-07-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 74,
+      "unit": "lpm",
+      "at": "2026-12-07T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-07-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        122,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-07T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-07-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 6.8,
+      "unit": "h",
+      "at": "2026-12-07T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-07-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4300,
+      "unit": "pasos",
+      "at": "2026-12-07T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-08-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 73,
+      "unit": "lpm",
+      "at": "2026-12-08T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-08-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        120,
+        77
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-08T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-08-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.1,
+      "unit": "h",
+      "at": "2026-12-08T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-08-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4800,
+      "unit": "pasos",
+      "at": "2026-12-08T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-09-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 75,
+      "unit": "lpm",
+      "at": "2026-12-09T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-09-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        121,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-09T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-09-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.5,
+      "unit": "h",
+      "at": "2026-12-09T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-09-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5300,
+      "unit": "pasos",
+      "at": "2026-12-09T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-10-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 72,
+      "unit": "lpm",
+      "at": "2026-12-10T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-10-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        118,
+        76
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-10T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-10-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7,
+      "unit": "h",
+      "at": "2026-12-10T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-10-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 4700,
+      "unit": "pasos",
+      "at": "2026-12-10T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-11-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 74,
+      "unit": "lpm",
+      "at": "2026-12-11T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-11-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        120,
+        78
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-11T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-11-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.2,
+      "unit": "h",
+      "at": "2026-12-11T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-11-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5400,
+      "unit": "pasos",
+      "at": "2026-12-11T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-12-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 71,
+      "unit": "lpm",
+      "at": "2026-12-12T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-12-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        119,
+        77
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-12T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-12-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.6,
+      "unit": "h",
+      "at": "2026-12-12T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-12-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5200,
+      "unit": "pasos",
+      "at": "2026-12-12T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    },
+    {
+      "id": "initial-2026-12-13-pulse",
+      "personId": "ana",
+      "indicator": "pulse",
+      "value": 72,
+      "unit": "lpm",
+      "at": "2026-12-13T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Momento tranquilo del guion histórico."
+    },
+    {
+      "id": "initial-2026-12-13-pressure",
+      "personId": "ana",
+      "indicator": "pressure",
+      "value": [
+        118,
+        76
+      ],
+      "unit": "mmHg",
+      "at": "2026-12-13T08:30:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Medición puntual ilustrativa."
+    },
+    {
+      "id": "initial-2026-12-13-sleep",
+      "personId": "ana",
+      "indicator": "sleep",
+      "value": 7.333,
+      "unit": "h",
+      "at": "2026-12-13T07:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Período de sueño finalizado esa mañana."
+    },
+    {
+      "id": "initial-2026-12-13-activity",
+      "personId": "ana",
+      "indicator": "activity",
+      "value": 5600,
+      "unit": "pasos",
+      "at": "2026-12-13T20:00:00-05:00",
+      "source": "Dispositivo ficticio · Escenario predeterminado",
+      "deviceId": "device-demo",
+      "context": "Total acumulado al terminar el día ilustrativo."
+    }
+  ],
+  "simulation": {
+    "start": "2026-12-14T06:45:00-05:00",
+    "timeZone": "America/Bogota",
+    "intervalMs": 4000,
+    "events": [
+      {
+        "id": "event-01",
+        "at": "2026-12-14T07:00:00-05:00",
+        "records": [
+          {
+            "id": "event-01-sleep",
+            "personId": "ana",
+            "indicator": "sleep",
+            "value": 7.5,
+            "unit": "h",
+            "at": "2026-12-14T07:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Período de sueño nocturno finalizado esta mañana simulada."
+          }
+        ]
+      },
+      {
+        "id": "event-02",
+        "at": "2026-12-14T08:30:00-05:00",
+        "records": [
+          {
+            "id": "event-02-pulse",
+            "personId": "ana",
+            "indicator": "pulse",
+            "value": 74,
+            "unit": "lpm",
+            "at": "2026-12-14T08:30:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Un momento tranquilo al comenzar la mañana."
+          }
+        ]
+      },
+      {
+        "id": "event-03",
+        "at": "2026-12-14T08:45:00-05:00",
+        "records": [
+          {
+            "id": "event-03-activity",
+            "personId": "ana",
+            "indicator": "activity",
+            "value": 120,
+            "unit": "pasos",
+            "at": "2026-12-14T08:45:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Primeros desplazamientos cotidianos; acumulado de hoy."
+          }
+        ]
+      },
+      {
+        "id": "event-04",
+        "at": "2026-12-14T10:15:00-05:00",
+        "records": [
+          {
+            "id": "event-04-pulse",
+            "personId": "ana",
+            "indicator": "pulse",
+            "value": 86,
+            "unit": "lpm",
+            "at": "2026-12-14T10:15:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Durante una caminata del escenario; el contexto ha cambiado."
+          }
+        ]
+      },
+      {
+        "id": "event-05",
+        "at": "2026-12-14T10:30:00-05:00",
+        "records": [
+          {
+            "id": "event-05-activity",
+            "personId": "ana",
+            "indicator": "activity",
+            "value": 2450,
+            "unit": "pasos",
+            "at": "2026-12-14T10:30:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Pasos acumulados tras la caminata de la mañana."
+          }
+        ]
+      },
+      {
+        "id": "event-06",
+        "at": "2026-12-14T12:00:00-05:00",
+        "records": [
+          {
+            "id": "event-06-pressure",
+            "personId": "ana",
+            "indicator": "pressure",
+            "value": [
+              120,
+              78
+            ],
+            "unit": "mmHg",
+            "at": "2026-12-14T12:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Medición puntual ilustrativa al mediodía, en reposo."
+          }
+        ]
+      },
+      {
+        "id": "event-07",
+        "at": "2026-12-14T14:00:00-05:00",
+        "records": [
+          {
+            "id": "event-07-pulse",
+            "personId": "ana",
+            "indicator": "pulse",
+            "value": 78,
+            "unit": "lpm",
+            "at": "2026-12-14T14:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Después de la comida, en un momento tranquilo."
+          }
+        ]
+      },
+      {
+        "id": "event-08",
+        "at": "2026-12-14T17:30:00-05:00",
+        "records": [
+          {
+            "id": "event-08-activity",
+            "personId": "ana",
+            "indicator": "activity",
+            "value": 5200,
+            "unit": "pasos",
+            "at": "2026-12-14T17:30:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Actividad cotidiana acumulada durante la tarde."
+          }
+        ]
+      },
+      {
+        "id": "event-09",
+        "at": "2026-12-14T18:00:00-05:00",
+        "records": [
+          {
+            "id": "event-09-pulse",
+            "personId": "ana",
+            "indicator": "pulse",
+            "value": 80,
+            "unit": "lpm",
+            "at": "2026-12-14T18:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Tras un paseo breve del guion de la tarde."
+          }
+        ]
+      },
+      {
+        "id": "event-10",
+        "at": "2026-12-14T20:30:00-05:00",
+        "records": [
+          {
+            "id": "event-10-pressure",
+            "personId": "ana",
+            "indicator": "pressure",
+            "value": [
+              116,
+              74
+            ],
+            "unit": "mmHg",
+            "at": "2026-12-14T20:30:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Segunda medición puntual del día ilustrativo."
+          }
+        ]
+      },
+      {
+        "id": "event-11",
+        "at": "2026-12-14T21:00:00-05:00",
+        "records": [
+          {
+            "id": "event-11-activity",
+            "personId": "ana",
+            "indicator": "activity",
+            "value": 6800,
+            "unit": "pasos",
+            "at": "2026-12-14T21:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Total de pasos del día ilustrativo."
+          }
+        ]
+      },
+      {
+        "id": "event-12",
+        "at": "2026-12-14T22:00:00-05:00",
+        "records": [
+          {
+            "id": "event-12-pulse",
+            "personId": "ana",
+            "indicator": "pulse",
+            "value": 70,
+            "unit": "lpm",
+            "at": "2026-12-14T22:00:00-05:00",
+            "source": "Dispositivo ficticio · Escenario predeterminado",
+            "deviceId": "device-demo",
+            "context": "Momento de descanso al terminar el día ficticio."
+          }
+        ]
+      }
+    ],
+    "autoplay": true,
+    "repeat": true
+  },
+  "control": {
+    "at": "2026-12-18T10:00:00-05:00",
+    "title": "Seguimiento de bienestar",
+    "professionalId": "isabel",
+    "place": "Centro de bienestar · Ejemplo"
+  },
+  "permissions": {
+    "elena": {
+      "pulse": false,
+      "pressure": true,
+      "sleep": false,
+      "controls": true,
+      "activity": false
+    },
+    "isabel": {
+      "pulse": true,
+      "pressure": true,
+      "sleep": false,
+      "controls": true,
+      "activity": false
+    }
+  },
+  "messages": [
+    {
+      "id": "conversar",
+      "content": "Estoy aquí para ti. ¿Conversamos un rato?"
+    },
+    {
+      "id": "caminar",
+      "content": "¿Te gustaría que demos una caminata juntos?"
+    },
+    {
+      "id": "abrazo",
+      "content": "Pensé en ti. Te mando un abrazo."
+    }
+  ],
+  "reviewNote": "Revisión ilustrativa registrada. Podemos conversar sobre el contexto y las dudas que Ana desee compartir. No constituye una consulta clínica."
+}

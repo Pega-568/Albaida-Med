@@ -1,0 +1,108 @@
+/* Albaida · Eucalipto y miel. Los colores de marca no cambian entre temas. */
+:root {
+  --brand-eucalyptus-deep:#205C58; --brand-eucalyptus-soft:#82AD9D;
+  --brand-honey:#C89B63; --brand-forest:#24423F; --brand-ivory:#FBF7EF;
+  --brand-sand:#E2D5BD; --brand-eucalyptus-light:#B3D0C4; --brand-honey-light:#EDBA80;
+  --gradient-ivory:linear-gradient(135deg,var(--brand-ivory),var(--brand-sand));
+  --gradient-eucalyptus:linear-gradient(135deg,var(--brand-eucalyptus-light),var(--brand-eucalyptus-soft));
+  --gradient-honey:linear-gradient(135deg,var(--brand-honey-light),var(--brand-honey));
+  --bg:var(--brand-ivory); --surface:#FFFDF8; --surface-soft:#EDF0E5; --surface-deep:#E2EADC;
+  --text:var(--brand-forest); --muted:#52645E; --line:#CDD6C9; --control-border:#748C7F;
+  --primary:var(--brand-eucalyptus-deep); --primary-bright:var(--brand-eucalyptus-deep); --primary-dark:#174A47;
+  --on-primary:var(--brand-ivory); --secondary:#765321; --soft:var(--surface-soft);
+  --sand:var(--brand-honey); --sand-soft:#F2E7D4; --lavender:var(--surface-soft);
+  --accent:var(--brand-honey); --accent-bg:var(--sand-soft); --focus:var(--brand-eucalyptus-deep);
+  --chart:var(--brand-eucalyptus-deep); --chart-fill:#E2EDE2;
+  --info:var(--primary); --info-bg:#E9EFE7; --warning:#765321; --warning-bg:#F7E8CD;
+  --danger:#97372D; --danger-bg:#FAEAE4; --nav-bg:var(--brand-ivory);
+  --shadow-tone:#24423F26; --shadow-soft:#24423F0D; --shadow-dialog:0 24px 80px var(--shadow-tone);
+  --toast-bg:var(--brand-forest); --toast-text:var(--brand-ivory); --toggle-track:#718C7F;
+  --art-sky:var(--brand-eucalyptus-light); --art-sun:var(--brand-honey-light);
+  --art-hill-back:#BCD0BD; --art-hill-mid:var(--brand-eucalyptus-soft);
+  --art-hill-front:#487C68; --art-ground:var(--brand-eucalyptus-deep);
+  --art-path:var(--brand-sand); --art-leaf:#547F68; --art-stem:#436E5B;
+  --art-plant:var(--brand-eucalyptus-light); --art-bird:var(--brand-eucalyptus-deep);
+  /* Fondos muestreados en los archivos originales, sin recolorear imágenes. */
+  --albaida-logo-bg:#FCF6EF; --albaida-symbol-bg:#FDF6EE; --markab-logo-bg:#FEFEFE;
+  --markab-resource-bg:#062444;
+  --markab-control-line:#94B4C9;
+  color-scheme:light;
+}
+:root[data-theme="negative"] {
+  --bg:var(--brand-forest); --surface:#2D504B; --surface-soft:#365A53; --surface-deep:#1C3834;
+  --text:var(--brand-ivory); --muted:#D0DDD3; --line:#66897B; --control-border:#A6C1B2;
+  --primary:var(--brand-eucalyptus-light); --primary-bright:var(--brand-eucalyptus-light); --primary-dark:#CEE3D7;
+  --on-primary:var(--brand-forest); --secondary:var(--brand-honey-light); --soft:var(--surface-soft);
+  --sand-soft:#514A37; --accent-bg:var(--sand-soft); --focus:var(--brand-honey-light);
+  --chart:var(--brand-eucalyptus-light); --chart-fill:#365F53;
+  --info:var(--brand-eucalyptus-light); --info-bg:#294F46; --warning:#F5CD94; --warning-bg:#50472E;
+  --danger:#FFC8BB; --danger-bg:#603D36; --nav-bg:var(--brand-forest);
+  --shadow-tone:#0B242580; --shadow-soft:#0B242540; --toggle-track:var(--brand-eucalyptus-soft);
+  --art-sky:#315A50; --art-hill-back:#527A65; --art-hill-mid:#82AD9D;
+  --art-hill-front:#365F4D; --art-ground:#183C35; --art-leaf:#B3D0C4;
+  --art-stem:#82AD9D; --art-plant:#527A65; --art-bird:#B3D0C4;
+  --albaida-logo-bg:#163F3C; --albaida-symbol-bg:#153D3A; --markab-logo-bg:var(--markab-resource-bg);
+  color-scheme:dark;
+}
+body.high-contrast { --muted:var(--text); --line:var(--control-border); }
+body { background:var(--bg); color:var(--text); }
+:focus-visible { outline-color:var(--focus); }
+.sidebar, .topbar, .main-nav { background:var(--nav-bg); }
+.main-nav>a[aria-current="page"], .main-nav>a:hover { background:var(--surface-soft); color:var(--primary); }
+.primary { background:var(--primary); color:var(--on-primary); }
+.primary:hover { background:var(--primary-dark); color:var(--on-primary); }
+.secondary, .field select, select, .perspective-button, .toggle, .choice-check { border-color:var(--control-border); }
+.secondary:hover { background:var(--surface-soft); }
+.chart-svg .chart-line, .chart-svg circle { stroke:var(--chart); }
+.chart-svg .chart-area { fill:var(--chart-fill); }
+.chart-legend>span:first-child { background:var(--chart); }
+.notice { background:var(--info-bg); }
+.form-error { color:var(--danger); }
+.toast { background:var(--toast-bg); color:var(--toast-text); }
+.toggle { background:transparent; }
+.toggle:before { background:var(--toggle-track); border:1px solid var(--control-border); }
+.toggle>span { background:var(--on-primary); }
+.toggle[aria-checked="true"] { background:transparent; }
+.toggle[aria-checked="true"]:before { background:var(--primary); border-color:var(--primary); }
+.segmented { background:var(--surface-soft); }
+.avatar, .avatar.sage, .avatar.lavender { background:var(--surface-soft); color:var(--primary); }
+.avatar.sand { background:var(--accent-bg); color:var(--secondary); }
+.icon-tile, .mini-icon { background:var(--surface-soft); color:var(--primary); }
+.icon-tile.sand { background:var(--accent-bg); color:var(--secondary); }
+.brand-symbol { display:block; width:46px; height:46px; object-fit:contain; background:var(--albaida-symbol-bg); border-radius:8px; }
+.brand-image-negative { display:none; }
+[data-theme="negative"] .brand-image-normal { display:none; }
+[data-theme="negative"] .brand-image-negative { display:block; }
+.brand { letter-spacing:-.04em; }
+.sidebar .brand { flex-wrap:nowrap; gap:8px; }
+.brand-stage { background:var(--albaida-logo-bg); border-radius:var(--radius-panel); padding:12px; }
+.brand-stage img { width:100%; max-width:400px; height:auto; object-fit:contain; margin-inline:auto; }
+.welcome-art.brand-stage { display:block; height:auto; aspect-ratio:1; max-width:440px; justify-self:center; width:100%; }
+.simplified .welcome-art.brand-stage { display:none; }
+.about-brand { max-width:280px; margin:16px auto; }
+.studio-credit { background:var(--markab-logo-bg); border-radius:var(--radius-panel); width:min(100%,230px); margin:12px auto; padding:12px; }
+.studio-credit img { width:100%; max-height:210px; object-fit:contain; }
+.developer-credit { display:block; font-size:var(--text-caption); margin-top:6px; color:var(--muted); }
+.theme-options { display:flex; gap:12px; flex-wrap:wrap; padding-block:12px 20px; }
+.theme-option { display:flex; align-items:center; gap:10px; padding:12px 18px; border:1px solid var(--control-border); border-radius:var(--radius-control); min-height:48px; cursor:pointer; }
+.theme-option:has(input:checked) { background:var(--surface-soft); box-shadow:inset 0 0 0 1px var(--primary); }
+.theme-option input { width:20px; height:20px; accent-color:var(--primary); margin:0; }
+.theme-fieldset { border:0; padding:20px 0 0; margin:0; min-width:0; }
+.theme-fieldset legend { font-size:1.25rem; font-weight:500; padding:0; }
+.studio-intro { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:var(--markab-logo-bg); color:var(--text); padding:32px; opacity:1; overscroll-behavior:contain; touch-action:manipulation; cursor:pointer; }
+.studio-intro img { width:min(440px,76vw); max-height:76dvh; height:auto; object-fit:contain; opacity:0; transition:opacity var(--intro-in,450ms) ease; }
+.studio-intro.intro-ready img { opacity:1; }
+.studio-intro.intro-leaving { opacity:0; transition:opacity var(--intro-out,500ms) ease; }
+.intro-instructions { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.studio-intro:focus-visible { outline:3px solid var(--focus); outline-offset:-6px; border-radius:0; }
+@keyframes intro-failsafe { to { visibility:hidden; pointer-events:none; } }
+.studio-intro:not([data-controlled]) { animation:intro-failsafe 0s 6s forwards!important; }
+@media(max-width:760px) {
+ .brand-symbol { width:40px; height:40px; }
+ .mobile-brand { font-size:1.5rem; gap:5px; }
+ .studio-intro { padding:24px; }
+ .welcome-art.brand-stage { max-width:320px; }
+ .brand-stage { padding:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .studio-intro, .studio-intro img { transition:none!important; } }
+@media print { .studio-intro { display:none!important; } }

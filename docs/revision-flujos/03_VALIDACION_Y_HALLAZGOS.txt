@@ -1,0 +1,282 @@
+VITALLIVE — VALIDACIÓN Y HALLAZGOS DE LA REVISIÓN
+Fecha: 16 de diciembre de 2026
+Alcance: código propio, escenario, plantillas, navegación, pruebas, entrega estática,
+ZIP, documentación previa y configuración local de publicación.
+
+1. RESULTADO GENERAL
+
+No se encontraron fallos bloqueantes en los flujos probados del demostrador.
+La navegación, los gráficos, el consentimiento por destinatario, la revocación,
+el aislamiento entre Elena e Isabel, las preferencias, los recorridos y el
+reinicio funcionaron dentro del alcance actual.
+
+Este resultado se refiere a una demostración con datos ficticios y estado en
+memoria. No certifica una aplicación clínica ni un sistema de acceso multiusuario.
+No se modificó la funcionalidad durante la revisión.
+
+2. PRUEBAS EJECUTADAS EN ESTA REVISIÓN
+
+Entorno comprobado:
+  Python 3.12.10; Django 5.2.20; Chromium 160.0.8195.19.
+  Windows; contexto Playwright en español; movimiento reducido en la suite base.
+  Django en 127.0.0.1:8000 y archivos estáticos en 127.0.0.1:4173/dist/.
+
+Comprobación Django:
+  manage.py check -> sin problemas detectados.
+  manage.py test -> 5 pruebas aprobadas, 0 fallos.
+  Comprueban renderizado sin BD/cookies, escenario, marca, exportación relativa
+  y rechazo de destinos protegidos/externos. Exportan a una carpeta temporal.
+
+Suite completa de navegador existente:
+  scope: complete.
+  252 comprobaciones de diseño sin desbordamiento de página.
+  52 auditorías axe, con 0 incidencias registradas.
+  8 grupos de interacciones aprobados.
+  0 errores JavaScript/consola y 0 recursos fallidos registrados.
+  localStorage=0, sessionStorage=0, bases IndexedDB=0; sin cookies del contexto.
+  19 capturas nuevas de respaldo.
+
+Desglose de las 252 comprobaciones:
+  21 variantes de URL x 6 anchos en modo normal = 126.
+  21 variantes x 3 anchos con cuatro preferencias activadas = 63.
+  21 variantes x 3 anchos con texto raíz al 200% = 63.
+  Anchos normales: 320, 360, 390, 430, 768 y 1440 px.
+  Anchos adicionales: 320, 768 y 1440 px.
+
+Las 52 auditorías axe corresponden a 42 variantes de ruta/resolución y 10
+estados adicionales de diálogos/recorrido. Son comprobaciones automáticas;
+no equivalen a una evaluación formal de conformidad WCAG.
+
+La suite se ejecutó sin cambiar sus aserciones. Solo se redirigieron los destinos
+de resultados/capturas para conservar docs/browser-results.json y docs/screenshots/.
+El wrapper ejecutar-suite.cjs deja reproducible esa ejecución con salidas separadas.
+
+Comparación con documentación histórica:
+  docs/pruebas.md declara 54 auditorías porque suma dos comprobaciones adicionales
+  del desarrollo anterior. El script completo actual produjo 52 en esta ejecución.
+  Se conserva la evidencia histórica, sin presentar sus dos adicionales como
+  pruebas nuevas de esta revisión.
+
+Comparación de entregables:
+  HTML renderizado desde las fuentes coincide con dist/index.html al leer texto.
+  static/css/styles.css, static/js/app.js y static/icons/favicon.svg coinciden
+  byte a byte con sus copias de dist/static/.
+  Las cinco entradas de demostrador-estatico.zip coinciden byte a byte con dist/:
+  .nojekyll, index.html y los tres recursos estáticos.
+  Se guardaron hashes SHA-256 de los archivos funcionales para identificar
+  exactamente la versión revisada. No se reconstruyó ni sobrescribió la entrega.
+
+3. NUEVE CASOS ADICIONALES COMPROBADOS
+
+C01. URLs del servidor
+  GET / en Django responde 200; GET /tendencias/ responde 404.
+  Confirma que las pantallas deben usar fragmentos.
+
+C02. Accesos sin perspectiva válida
+  #accesos, #accesos?vista=personal y #accesos?vista=invalida terminan en
+  #accesos?vista=family. Es el fallback explícito del código.
+
+C03. Conflicto entre ruta y parámetro vista
+  #inicio?vista=family sigue siendo personal.
+  #familia/ana?vista=professional sigue siendo familiar.
+  #informe?vista=family sigue siendo profesional.
+  El parámetro no cambia el papel de las pantallas específicas.
+
+C04. Alias y segmentos sobrantes
+  #familiar muestra el detalle de Ana.
+  #inicio/sobrante muestra Inicio.
+  #familia/ana/sobrante muestra el detalle de Ana.
+  Son variantes toleradas; no se usan como rutas canónicas de documentación.
+
+C05. Confirmación de un solo destinatario
+  Se activó descanso para Elena en borrador, se cambió a Isabel, se activó su
+  descanso y se confirmó estando en Isabel. Solo Isabel mostró descanso después.
+  La modificación de Elena no se aplicó. Esta es la regla actual de guardado.
+
+C06. Alcance de revocación
+  Al revocar a Isabel desaparecen pulso, presión, descanso y gráfico de presión.
+  Se muestra el estado vacío. Nombre de Ana e historial conceptual permanecen.
+  Confirma un filtro de categorías y no la desvinculación completa de la persona.
+
+C07. Recorrido sin validación obligatoria de acciones
+  Exposición permite pasar de Círculo a Profesional sin abrir/confirmar permisos.
+  Recargar en Profesional elimina el panel del recorrido.
+
+C08. Selector desde Accesos
+  Desde Accesos profesional, elegir familia abre #familia.
+  La conservación de sección solo existe para Perfil y preferencias.
+
+C09. JavaScript desactivado
+  Solicitar #inicio muestra Bienvenida y el aviso noscript; Inicio sigue oculto.
+  JavaScript es necesario para recorrer y utilizar las pantallas.
+
+Los nueve casos finalizaron correctamente según el comportamiento documentado.
+Que una observación sea reproducible no significa que sea la UX ideal futura.
+
+4. HALLAZGOS Y LIMITACIONES RELEVANTES
+
+H01. Permisos representados, sin frontera de seguridad entre usuarios
+  Tipo: límite estructural del demostrador; relevante antes de usar datos reales.
+  Evidencia: JSON completo incluido en base.html; selector libre de perspectivas;
+  filtros sharedRecords() en app.js:148 y siguientes; sin autenticación en settings.
+  Consecuencia actual: cambiar a Ana permite editar permisos de la historia ficticia;
+  inspeccionar el HTML permite leer también las categorías ocultadas de otras vistas.
+  La demo ya declara este alcance. No se trató como fallo de su guion actual.
+
+H02. Confirmar solo guarda el destinatario visible
+  Tipo: posible confusión de interacción; prioridad media si se mejora el editor.
+  Evidencia: caso C05; app.js:252 y siguientes, acción save-permissions.
+  Consecuencia: cambiar varios borradores no produce un guardado conjunto.
+  Posible mejora posterior: texto explícito «Confirmar permisos para Elena/Isabel»
+  y aviso al abandonar cambios del otro destinatario. No se implementó en esta revisión.
+
+H03. Revocar no oculta identidad ni desvincula a Ana
+  Tipo: alcance funcional a mantener claro.
+  Evidencia: caso C06; renderFamilyOverview(), renderFamily() y renderAuthorized().
+  Se filtran registros/controles; permanecen nombre, edad, relación, historia y
+  fechas/contexto conceptual. No existe una acción de eliminar persona vinculada.
+
+H04. Revocación, preferencias y demás cambios no persisten
+  Tipo: diseño intencional del demostrador.
+  Evidencia: defaults() en app.js:8; ausencia de almacenamiento y pruebas de recarga.
+  Recargar restaura incluso permisos revocados. Las pestañas no se sincronizan.
+  El botón Atrás tampoco recupera versiones históricas de permisos.
+
+H05. Fechas y datos parcialmente repetidos
+  Tipo: mantenibilidad; prioridad media al generalizar el escenario.
+  Evidencia: scenarios.json, templates/personal/home.html, health.html y cadenas
+  de sharedRecords()/renderAuthorized()/trendDates().
+  La fecha final de gráficos es fija. El control aparece tanto en JSON como en
+  HTML/cadenas. Nombres y perfiles tienen partes codificadas en JavaScript.
+  «Hoy» significa el día del escenario, no el día real del dispositivo.
+  Cambiar solo scenarios.json puede dejar otros textos/valores desactualizados.
+
+H06. Enrutador tolerante y normalización parcial
+  Tipo: detalle de navegación; prioridad baja para el guion actual.
+  Evidencia: casos C02-C04; navigate() en app.js:85.
+  Acepta alias/segmentos extra; una vista contradictoria puede permanecer escrita
+  en la URL aunque el modo real sea otro. Accesos sin vista fuerza family.
+  Los enlaces canónicos entregados evitan esas ambigüedades.
+
+H07. Historial profesional conceptual, sin auditoría real
+  Tipo: límite del modelo de datos.
+  Evidencia: renderAuthorized() en app.js:164.
+  Las entradas del 8 y 14 de diciembre son texto fijo con el resumen vigente.
+  No registran cuándo se cambió o revocó un permiso ni quién ejecutó la acción.
+
+H08. Recorridos manuales y pasos no obligatorios
+  Tipo: comportamiento de exposición.
+  Evidencia: C07; tours/renderTour()/tourGo() en app.js:207 y siguientes.
+  No se miden duraciones ni se valida el consentimiento antes de avanzar.
+  Navegar fuera de la secuencia puede dejar en el panel la instrucción anterior.
+
+H09. Exportación incremental y ZIP independiente
+  Tipo: proceso de entrega; prioridad baja mientras se comprueben los artefactos.
+  Evidencia: export_static.py:15; copytree(..., dirs_exist_ok=True).
+  No limpia archivos obsoletos del destino ni actualiza el ZIP. Hoy las copias
+  coinciden; después de cambios debe verificarse/reconstruirse la entrega apropiada.
+  La lista de destinos protegidos es explícita, no una protección de toda carpeta
+  existente del proyecto. Usar un directorio dedicado para --output.
+
+H10. Publicación preparada, sin despliegue remoto comprobado
+  Tipo: pendiente operativo fuera del flujo local.
+  Evidencia: .github/workflows/pages.yml; no hay .git en la carpeta recibida ni URL
+  pública concreta en la configuración/documentación revisada.
+  Actions necesita ejecución manual y configuración del repositorio/Pages.
+  Su build ejecuta pruebas Django; no la suite Playwright. No se ejecutó el workflow.
+
+H11. Código auxiliar sin entrada de usuario
+  Tipo: limpieza de mantenimiento; prioridad baja.
+  homeRoutes se declara sin uso. family-permissions está definido en actions,
+  pero no tiene un control data-action asociado en las plantillas actuales.
+  No se dibujaron como procesos accesibles para evitar inventar pasos.
+
+5. QUÉ NO ESTÁ IMPLEMENTADO
+
+Registro/inicio de sesión, recuperación de cuenta y roles verificados.
+Base de datos, CRUD de registros, API, sincronización o separación multiusuario.
+Dispositivos/wearables, captura de signos o ingestión automática.
+Diagnósticos, predicciones, cálculo de riesgos, prescripciones o emergencias.
+Alta/invitación/eliminación de familiares o profesionales.
+Agenda operativa, reserva/reprogramación, notificaciones o recordatorios reales.
+Chat, envío de mensajes, correo, SMS o videollamadas.
+Informe PDF generado, firma, envío o archivo clínico.
+Auditoría persistente de accesos/consentimientos.
+PWA/service worker o garantía de recarga pública sin conexión.
+URL pública/QR final verificados como parte de esta revisión.
+
+Esta lista fija el alcance actual; no implica que esas funciones se hayan solicitado
+o que deban implementarse para presentar el demostrador.
+
+6. LÍMITES DE LA VERIFICACIÓN
+
+Se probó Chromium de escritorio con resoluciones emuladas; no hardware móvil,
+Safari, Firefox ni lectores de pantalla reales. Las comprobaciones axe y de foco
+no sustituyen evaluación humana de usabilidad o accesibilidad integral.
+Las capturas se generaron como evidencia de ejecución; esta revisión se centró
+en procesos, URLs y consistencia técnica, sin una nueva evaluación visual formal.
+
+La verificación sin red corresponde a interacciones de un documento ya cargado
+y a la copia local. No prueba disponibilidad de un alojamiento público.
+No se consultaron servicios externos ni se evaluó la seguridad de dependencias
+mediante una auditoría especializada. No se inspeccionaron internamente todos
+los paquetes instalados, cachés o datos de perfiles temporales del navegador.
+
+El comando git status confirmó ausencia de repositorio Git, por lo que no existe
+un diff de control de versiones para este directorio. Las adiciones de esta tarea
+están bajo docs/revision-flujos/ y el ZIP de documentación en docs/.
+
+7. EVIDENCIAS Y REPRODUCCIÓN
+
+evidencias/resumen-validacion.json
+  Resumen de entorno, conteos, almacenamiento y comparación de entregables.
+evidencias/browser-results.json
+  Detalle completo de la nueva suite, rutas, anchos, auditorías e interacciones.
+evidencias/casos-adicionales.json
+  Resultados de C01-C09, con valores observados.
+evidencias/integridad-entrega.json
+  Comparación fuente/dist/ZIP y hashes SHA-256.
+evidencias/capturas/*.png
+  19 capturas nuevas, separadas de la evidencia histórica.
+
+Desde la raíz del proyecto, con sus dependencias ya instaladas:
+  .\.venv\Scripts\python.exe manage.py check
+  .\.venv\Scripts\python.exe manage.py test
+
+Para navegador, iniciar en terminales separadas:
+  .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000 --noreload
+  .\.venv\Scripts\python.exe -m http.server 4173 --bind 127.0.0.1
+
+Luego ejecutar:
+  node docs/revision-flujos/evidencias/ejecutar-suite.cjs
+  node docs/revision-flujos/evidencias/casos-adicionales.cjs
+
+Estas órdenes guardan nuevos resultados en esta carpeta. npm test también
+ejecuta la suite base, pero usa los destinos históricos definidos por el proyecto.
+El wrapper conserva las aserciones originales y solo cambia archivos de salida.
+DEMO_URL/BROWSER_CHANNEL mantienen el comportamiento de configuración de la suite.
+
+8. REFERENCIAS PRINCIPALES AL CÓDIGO
+
+Estado inicial:              static/js/app.js:8
+Rutas y enlace con vista:    static/js/app.js:15 y :26
+Menú/contexto:              static/js/app.js:56
+Resolución de URL:           static/js/app.js:85
+Gráfico/fechas/tendencia:    static/js/app.js:110, :129 y :135
+Filtro de permisos:         static/js/app.js:148 y :150
+Profesional/informe:        static/js/app.js:157 y :164
+Familiar:                   static/js/app.js:171 y :175
+Selector:                   static/js/app.js:180
+Registros:                  static/js/app.js:186
+Editor/selección:           static/js/app.js:192, :199 y :203
+Recorridos:                 static/js/app.js:207, :222 y :230
+Reinicio:                   static/js/app.js:236
+Acciones/validación:        static/js/app.js:252 y siguientes
+Contexto/render:            demo/views.py:6 y :11
+Única ruta Django:          demo/urls.py:4
+Sin BD/configuración:       vitallive/settings.py:7 y :16
+Exportación:                demo/management/commands/export_static.py:15
+Construcción/publicación:   .github/workflows/pages.yml:13 y :29
+
+Las referencias son las líneas de las fuentes revisadas; cambiar el código puede
+desplazarlas. Los hashes permiten identificar el corte al que pertenece el reporte.

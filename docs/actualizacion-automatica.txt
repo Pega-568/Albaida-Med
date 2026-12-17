@@ -1,0 +1,44 @@
+ALBAIDA — ACTUALIZACIÓN AUTOMÁTICA Y APERTURA CLARA
+16 de diciembre de 2026
+
+FUNCIONAMIENTO ACTUAL
+La simulación comienza sola al finalizar u omitir la apertura. No es necesario
+pulsar Iniciar/Reproducir. Cada cuatro segundos se aplica el siguiente evento.
+Al completar los doce eventos de un día se sigue en el día siguiente, sin reiniciar
+la aplicación. Se conservan permisos, interacciones y revisiones. Los registros
+repetidos del guion reciben fechas nuevas e identificadores únicos.
+
+Pausar es opcional para leer datos/tablas. Reanudar solo aparece cuando está
+pausada la reproducción. El paso manual también sigue disponible. Cambiar de
+perspectiva o tema no interrumpe ni duplica el reloj. Reiniciar recupera los datos
+originales y vuelve a activar automáticamente la reproducción.
+
+No hay datos aleatorios, sensores reales ni interpretaciones clínicas. Es el
+mismo guion ficticio, repetido en días sucesivos. La autorización continúa
+aplicándose a los registros nuevos y estos pueden volver a dejar revisión pendiente.
+
+APERTURA
+Se usa el logo normal original de Markab sobre su fondo claro #FEFEFE, próximo
+a las superficies de Albaida. No se recolorearon ni modificaron los archivos de
+Logos/. Se retiró el botón visible de omitir. Un clic o toque en cualquier zona
+permite salir; también se conservan Enter, Espacio y Escape para accesibilidad.
+La propia capa recibe el foco. Se mantiene la salida automática tras ~2,2 s.
+
+ARCHIVOS PRINCIPALES
+simulation.js: modo automático configurable y repetición diaria con un único reloj.
+app.js: inicio tras la apertura, reanudación de sesión y estado diario en cabecera.
+branding.js y base.html: omisión desde la capa, sin botón visible, y logo normal.
+branding.css: fondo claro de la apertura y ayuda exclusiva para lectores de pantalla.
+scenarios.json: autoplay/repeat y contexto de descanso válido en días sucesivos.
+
+PRUEBAS
+Las pruebas finitas del motor usan explícitamente el modo manual sin repetición.
+Se añadió una prueba de modo automático con 27 eventos: tres días, 91 registros
+únicos, conservación de permisos/interacciones y un solo temporizador.
+Las suites de diseño pausan mediante el control de la UI para obtener capturas
+estables. El flujo conectado comprueba por separado el arranque automático y
+la continuación después de completar el primer día.
+
+Las notas anteriores que describen un inicio pausado, un final en el evento 12
+o la apertura marina pertenecen al comportamiento previo. El presente archivo
+recoge la preferencia actual. El backend local se mantiene en localhost:8000.

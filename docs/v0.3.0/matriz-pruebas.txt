@@ -1,0 +1,32 @@
+Matriz prevista de validación 0.3.0 (los resultados se documentan al ejecutarse)
+
+Motor sin DOM:
+- Estado inicial determinista y clon independiente de los datos fuente.
+- Solo registros iniciales; eventos futuros no aparecen antes de avanzar.
+- Cada evento produce sus registros una sola vez, cronología/IDs únicos.
+- Reproducir varias veces conserva un único temporizador.
+- Pausar impide avanzar; paso manual no duplica el reloj; fin detiene reproducción.
+- Reiniciar cancela el reloj y recupera exactamente el estado inicial.
+- Permisos por categoría/destinatario filtran registros existentes y futuros.
+- Mensajes confirmados una sola vez por contenido/momento, con secuencia estable.
+- Revisión cubre IDs autorizados; nuevos registros/autorizaciones dejan pendiente;
+  revocar recalcula sobre los registros restantes sin conservar valores visibles.
+
+Integración de navegador:
+- Secuencia completa de 23 pasos del documento de requisitos.
+- Tarjeta, gráfico, tabla, detalle e informe comparten registros/fechas/procedencia.
+- Cancelar/confirmar permisos y protección de borrador al cambiar destinatario.
+- Revocar elimina valor, historial, tabla, gráfico y datos derivados de las vistas.
+- Mensajes requieren selección y confirmación; Ana recibe mensaje/revisión.
+- Seleccionar Ana desde personas vinculadas en familiar y profesional.
+- Reproducción continúa al navegar; pausa/fin/reinicio y recarga verificables.
+- Sin almacenamiento/cookies, sin errores de consola ni recursos fallidos.
+- Archivo local y exportación funcionan sin Django ni servicios externos.
+
+Regresión:
+- Mantener 21 variantes y seis anchos anteriores: 320/360/390/430/768/1440.
+- Preferencias y texto 200% en 320/768/1440.
+- Auditar estados nuevos: detalle familiar, selección profesional/revisión,
+  mensajes, borrador pendiente, simulación finalizada e interacciones personales.
+- Teclado, diálogo, Escape, retorno de foco y cambios automáticos sin robar foco.
+- Comprobar correspondencia fuente/dist/ZIP de la versión final.

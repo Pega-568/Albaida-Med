@@ -1,0 +1,90 @@
+NOTA DE ACTUALIZACIÓN: este texto conserva el corte de integración de identidad. La apertura y el comportamiento temporal actuales se describen en ../actualizacion-automatica.txt; la validación nueva se guarda en ../automatico/.
+
+ALBAIDA Y MARKAB STUDIO — RESULTADOS DE INTEGRACIÓN
+Fecha: 16 de diciembre de 2026. Versión funcional conservada: 0.3.0.
+
+RESULTADO
+La identidad corporativa, la apertura omisible y ambos temas están integrados.
+No se cambió la lógica de seguimiento, permisos, simulación o interacciones.
+
+PRUEBAS EJECUTADAS
+- Django: check sin incidencias y las 6 pruebas existentes aprobadas.
+- Motor: las 12 pruebas existentes aprobadas.
+- Flujo conectado: 23 pasos, 6 grupos adicionales, 16 diseños y 11 auditorías axe.
+- Regresión anterior: 252 diseños, 52 auditorías axe y 8 grupos de interacciones;
+  scope=complete, sin fallos de recursos o errores JavaScript/consola.
+- Identidad: 10 grupos, 296 diseños y 72 auditorías axe, aprobados.
+
+TOTAL DE EVIDENCIA
+564 comprobaciones de diseño y 135 auditorías axe, con cero incidencias registradas.
+33 capturas nuevas de identidad: apertura y cuatro pantallas en ambos temas,
+con anchos 320, 390, 768 y 1440. Se conservan las capturas funcionales actualizadas.
+Diez combinaciones semánticas calculadas superan sus objetivos de contraste.
+
+La última pasada de identidad se ejecutó después de corregir el fondo cuadrado
+que aparecía detrás de la pista del interruptor negativo. Se mantuvo el área
+táctil de 44 px; la pista redondeada usa ahora el color sin pintar ese fondo.
+La regresión funcional anterior y el flujo de 23 pasos también se ejecutaron con
+la identidad integrada; el motor y el escenario, excluida brand, se verificaron
+idénticos a su copia previa. No se presentan como ejecutadas suites que no lo fueron.
+
+APERTURA
+Se verificaron aparición automática, fondo muestreado, 450/1250/500 ms,
+omisión por clic, toque, Escape, Enter y Espacio, foco contenido y retorno a main.
+Se comprobó un único cierre, cancelación de esperas, ausencia de activación del
+control posterior y conservación de la ruta directa. Los cambios de perspectiva,
+tema y reinicio no repiten la introducción. Movimiento reducido elimina transiciones.
+
+FALLO CONTROLADO DE IMAGEN
+Se bloqueó intencionalmente el logo de Markab. La apertura salió y la simulación
+siguió funcionando. Esa petición fallida esperada se registra separadamente en
+branding-results.json; no se oculta ni se cuenta como fallo inesperado del sitio.
+Las ejecuciones normales finalizaron sin errores inesperados de consola o recursos.
+
+TEMAS
+Se cambió Claro/Negativo desde Ana, Elena e Isabel, conservando ruta, perspectiva,
+registros, permisos, mensajes, revisión y reproducción. Se comprobó el favicon,
+la selección de los recursos originales correctos y los estados/dialogos de la UI.
+El reinicio conserva el tema, Restablecer preferencias vuelve a Claro y otra pestaña
+empieza en Claro sin almacenamiento adicional. Archivo local y cambio de tema
+funcionaron con la red desactivada.
+
+COBERTURA VISUAL Y ACCESIBLE
+Identidad: 21 variantes de URL en 4 anchos y 2 temas = 168 diseños normales;
+8 pantallas en 4 anchos y 2 temas con preferencias combinadas = 64;
+las mismas 8/4/2 con texto al 200% = 64. Total: 296.
+Axe: 16 pantallas en 390/1440 y ambos temas = 64; cuatro diálogos por tema = 8.
+Total de identidad: 72. La apertura se comprobó con foco/teclado/inert y tiempos,
+sin afirmar una auditoría axe adicional que no se ejecutó en esa capa.
+
+Se revisaron visualmente los ocho originales y capturas de apertura, bienvenida,
+preferencias y seguimiento, incluyendo 320, 390, 768 y 1440 px. El logotipo completo
+conserva Albaida Med tal como se proporcionó; el producto se identifica como Albaida.
+
+ENTREGA
+HTML, CSS, JavaScript, PNG y WebP locales. No se añadieron bibliotecas obligatorias.
+El ZIP se reconstruye y compara con dist/: 17 entradas, incluyendo 15 recursos.
+Se comprueban inventario exacto, bytes, integridad ZIP y hashes de originales.
+No se publicó remotamente ni se generó una URL pública.
+
+EVIDENCIA
+branding-results.json          Pasada de identidad y fallo de imagen controlado.
+resumen-validacion.json        Conteos y estado final.
+integridad-entrega.json        Identificación de la entrega, copias y ZIP.
+originales-sha256.json         Hashes previos de Logos/.
+mapa-recursos.json             Nombres originales y copias.
+inspeccion-recursos.json       Muestreo de fondos y dimensiones.
+contrastes-tokens.json         Razones de contraste calculadas.
+preservacion-funcional.json    Motor y escenario funcional idénticos.
+../browser-results.json        Regresión anterior ejecutada con Albaida.
+../v0.3.0/connected-results.json  Secuencia funcional ejecutada con Albaida.
+capturas/                     Imágenes finales de ambos temas y apertura.
+
+LÍMITES
+Chromium 160 con resoluciones emuladas. No se probaron móviles físicos, Safari,
+Firefox ni lectores de pantalla reales. Axe y los cálculos no equivalen a una
+certificación integral de WCAG 2.2 AA. Los recursos conservan sus fondos originales
+con pequeñas variaciones de textura/compresión; se documentaron los tonos usados
+para integrarlos. No hay seguridad para datos reales ni servicios clínicos nuevos.
+
+Comprobación adicional de ciclo de vida: al salir del documento durante la apertura se finaliza la capa, además de cancelar sus esperas. Se despacharon pagehide/pageshow con persisted=true y se verificó que la UI queda operativa sin cierres duplicados (intro-lifecycle-results.json). Esto comprueba el manejador, sin afirmar cobertura nativa de la caché de navegación en otros navegadores.

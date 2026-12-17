@@ -1,0 +1,57 @@
+NOTA DE IDENTIDAD: este corte documenta la consolidación funcional previa al cambio de marca. El producto vigente es Albaida, desarrollado por Markab Studio. Consultar ../identidad.md y ../identidad-albaida/LEEME.txt para la identidad, apertura, temas y validación actuales.
+
+VITALLIVE 0.3.0 — ENTREGA Y DOCUMENTACIÓN
+
+APP
+../../dist/index.html junto a ../../dist/static/
+../../demostrador-estatico.zip: entrega estática trasladable.
+No hay publicación remota nueva ni URL pública inventada.
+
+PROCESOS IMPLEMENTADOS
+Dispositivo ficticio -> registros compartidos -> Ana consulta y autoriza
+  -> Elena acompaña -> Isabel revisa -> Ana recibe las interacciones
+  -> nuevos registros autorizados vuelven a dejar seguimiento pendiente.
+
+Inicio pausado: 14/12/2026, 06:45; 64 registros históricos.
+12 eventos: descanso, ritmo, actividad y presión en momentos distintos.
+Fin: 22:00; 76 registros. Paso manual o reproducción cada cuatro segundos.
+Un reloj y un estado por pestaña, sin persistencia ni servicios externos.
+
+DOCUMENTOS
+motor-y-estado.md           Modelo, controlador, eventos, consultas y reinicio.
+flujos.txt                 URL y diagramas TXT de los procesos implementados.
+flujo-conectado.mmd         Diagrama Mermaid editable.
+catalogo-rutas.json         21 variantes canónicas, conservando 16 pantallas.
+matrices.txt               Permisos iniciales y acciones entre perspectivas.
+cambios-y-limitaciones.md   Cambios respecto a 0.2.0 y alcance del demostrador.
+plan-implementacion.txt     Revisión y orden de implementación previo al código.
+matriz-pruebas.txt          Cobertura prevista; resultados en archivos siguientes.
+resultados-pruebas.txt      Resultados, incidencias corregidas y límites.
+resumen-validacion.json     Conteos finales y entorno.
+connected-results.json     Secuencia integral de 23 pasos y estados adicionales.
+integridad-entrega.json    Comparación fuentes/dist/ZIP y hashes de identificación.
+capturas/                  Estados conectados, móvil y escritorio.
+baseline/                  Copia de fuentes 0.2.0 y resultados de línea base.
+
+DOCUMENTACIÓN GENERAL ACTUALIZADA
+../../README.md
+../arquitectura.md
+../navegacion.md
+../exposicion.md
+../pruebas.md
+../publicacion.md
+../identidad.md             Instrucciones de marca adaptable conservadas.
+../browser-results.json    Regresión responsive/axe de la versión actual.
+../screenshots/            Capturas actualizadas de esa regresión.
+
+La documentación de ../revision-flujos/ describe 0.2.0 y se conserva como histórico.
+Para compartir el funcionamiento actual con otra IA, enviar flujos.txt,
+matrices.txt, motor-y-estado.md y catalogo-rutas.json de esta carpeta.
+
+REPRODUCIR
+Desde la raíz: python manage.py check; python manage.py test.
+Iniciar Django en 8000 y servidor estático en 4173; luego npm test.
+Construir carpeta y ZIP: python manage.py export_static --zip.
+Consultar el README para las órdenes completas de PowerShell y requisitos.
+
+Todo es ficticio. No usar estos permisos como seguridad para datos reales.

@@ -1,0 +1,8 @@
+{
+  "engineSameBytes": true,
+  "scenarioExcludingBrandIdentical": true,
+  "originalsUnchanged": true,
+  "copiesSameBytes": true,
+  "originalCount": 8,
+  "appChange": "Solo contenido del diálogo informativo, conservando las acciones funcionales."
+}

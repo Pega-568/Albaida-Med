@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-16T22:14:15.779Z",
+  "case": "Salida del documento durante la introducción",
+  "errors": [],
+  "status": "passed",
+  "scope": "Eventos de ciclo de vida despachados; no certifica restauración nativa de caché en otros navegadores."
+}
